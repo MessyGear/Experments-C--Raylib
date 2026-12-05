@@ -1,6 +1,5 @@
 #version 420 core
 
-in vec2 fragTexCoord;
 uniform sampler2D texture0;
 
 // Shaders are a much of maths, I'm not a fan of maths
@@ -8,6 +7,8 @@ uniform sampler2D texture0;
 uniform float time;
 uniform vec2 position;
 uniform vec2 screenSize;
+
+in vec2 fragTexCoord;
 
 out vec4 ouputColor;
 

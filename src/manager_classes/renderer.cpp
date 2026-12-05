@@ -201,7 +201,73 @@ void Renderer::applyShader(Vector2 playerVelArg) {
             }
             EndTextureMode();
 
+            break;
+        }
 
+        case ShaderIndex::WAVE: {
+
+            Vector2 windowSize = Utils::getScreenSizeV();
+
+            Shaders::uniforms[UniformIndex::WAVE_RESOLUTION].data = &windowSize;
+
+            SetShaderValueV(
+                Shaders::shader[ShaderIndex::WAVE],
+                Shaders::uniforms[UniformIndex::WAVE_RESOLUTION].loc,
+                Shaders::uniforms[UniformIndex::WAVE_RESOLUTION].data,
+                SHADER_UNIFORM_VEC2, 1
+            );
+
+            float time = GetTime();
+
+            Shaders::uniforms[UniformIndex::WAVE_TIME].data = &time;
+
+            SetShaderValue(
+                Shaders::shader[ShaderIndex::WAVE],
+                Shaders::uniforms[UniformIndex::WAVE_TIME].loc,
+                Shaders::uniforms[UniformIndex::WAVE_TIME].data,
+                SHADER_UNIFORM_FLOAT
+            );
+
+            applyShaderDirectly = true;
+            break;
+        }
+
+        case ShaderIndex::RAYTACER: {
+
+            Vector2 windowSize = Utils::getScreenSizeV();
+
+            Shaders::uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].data = &windowSize;
+
+            SetShaderValueV(
+                Shaders::shader[ShaderIndex::RAYTACER],
+                Shaders::uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].loc,
+                Shaders::uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].data,
+                SHADER_UNIFORM_VEC2, 1
+            );
+
+            float time = GetTime();
+
+            Shaders::uniforms[UniformIndex::RAYTRACER_TIME].data = &time;
+
+            SetShaderValue(
+                Shaders::shader[ShaderIndex::RAYTACER],
+                Shaders::uniforms[UniformIndex::RAYTRACER_TIME].loc,
+                Shaders::uniforms[UniformIndex::RAYTRACER_TIME].data,
+                SHADER_UNIFORM_FLOAT
+            );
+
+            Vector2 mousePos = Utils::getMousePosForOpenGL();
+
+            Shaders::uniforms[UniformIndex::RAYTRACER_MOUSE_POS].data = &mousePos;
+
+            SetShaderValueV(
+                Shaders::shader[ShaderIndex::RAYTACER],
+                Shaders::uniforms[UniformIndex::RAYTRACER_MOUSE_POS].loc,
+                Shaders::uniforms[UniformIndex::RAYTRACER_MOUSE_POS].data,
+                SHADER_UNIFORM_VEC2, 1
+            );
+
+            applyShaderDirectly = true;
             break;
         }
     }

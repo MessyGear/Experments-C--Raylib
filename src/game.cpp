@@ -20,7 +20,7 @@ void Game::handleUpdating() {
     {
         ClearBackground(BLACK);
 
-        updateGame();
+        // updateGame();
         applyFX();
 
 #if ENABLE_RENDERDOC
@@ -58,24 +58,26 @@ void Game::updateGame() {
     world.setpickedTile((TileType) Utils::selectedtileTypeIndex);
 }
 
-void Game::applyFX() {
+void Game::applyFX() {    
 
-    BeginBlendMode(BLEND_ADDITIVE);
-    {
-        
-        DrawTextureV(classicImage, {1800, 100}, WHITE);
-        renderer.drawResult();
+    // Hot-code reload shaders
+
+    if(IsKeyPressed(KEY_L)) {
+
+        Terminal::clear();
+        Shaders::compileShaders();
     }
-    EndBlendMode();
 
     renderer.beginTargetRender();
     {
         ClearBackground(BLACK);
         
-        DrawTextureV(classicImage, {800, 800}, WHITE);
+        DrawTextureV(classicImage, {600, 500}, WHITE);
     }
     renderer.endTargetRender();
 
-    renderer.setCurrentShader((ShaderIndex) Utils::shaderIndex);
+    renderer.setCurrentShader((ShaderIndex) ShaderIndex::RAYTACER);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
+
+    renderer.drawResult();
 }

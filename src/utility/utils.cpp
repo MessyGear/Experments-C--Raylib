@@ -214,6 +214,13 @@ Vector2 Utils::getScreenSizeV() {
     return {(float) GetScreenWidth(), (float) GetScreenHeight()};
 }
 
+Vector2 Utils::getMousePosForOpenGL() {
+
+    // Since OpenGL is stuipid, we need to flip Y-axis
+
+    return {GetMousePosition().x, GetScreenHeight() - GetMousePosition().y};
+}
+
 Rectangle Utils::THE_DEBUG_RECT = {0, 0, 0, 0};
 Vector2 Utils::THE_DEBUG_VECTOR = {0, 0};
 
@@ -297,4 +304,15 @@ void Terminal::log(std::string data, LogType logtype) {
     }
 #endif
 
+}
+
+void Terminal::clear() {
+
+#if _WIN32
+
+    system("cls");
+#else
+
+    system("clear");
+#endif
 }

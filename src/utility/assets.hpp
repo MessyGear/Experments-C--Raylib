@@ -20,7 +20,9 @@ enum class ShaderIndex {
     BLUR,
     BLOOM_FŬSI,
     DOWN_SAMPLING,
-    UP_SAMPLING
+    UP_SAMPLING,
+    WAVE,
+    RAYTACER
 };
 
 enum class UniformIndex {
@@ -32,7 +34,14 @@ enum class UniformIndex {
     FOG_POS,
     FOG_TIME,
 
-    BLUR_AXIS
+    BLUR_AXIS,
+
+    WAVE_RESOLUTION,
+    WAVE_TIME,
+
+    RAYTRACER_WINDOW_SIZE,
+    RAYTRACER_MOUSE_POS,
+    RAYTRACER_TIME
 };
 
 struct Uniform {

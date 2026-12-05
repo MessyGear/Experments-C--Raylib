@@ -55,6 +55,10 @@ void __stdcall Shaders::compileShaders() {
     shader[ShaderIndex::DOWN_SAMPLING] = LoadShader(RAYLIB_SHADER, DOWN_SAMPLING_FRAG_PATH);
     shader[ShaderIndex::UP_SAMPLING] = LoadShader(RAYLIB_SHADER, UP_SAMPLING_FRAG_PATH);
 
+    shader[ShaderIndex::WAVE] = LoadShader(RAYLIB_SHADER, WAVE_FRAG_PATH);
+
+    shader[ShaderIndex::RAYTACER] = LoadShader(RAYLIB_SHADER, RAYTRACER_FRAG_PATH);
+
     _getUniforms();
 }
 
@@ -68,6 +72,13 @@ void Shaders::_getUniforms() {
     uniforms[UniformIndex::FOG_TIME].loc = GetShaderLocation(shader[ShaderIndex::FOG], "time");
 
     uniforms[UniformIndex::BLUR_AXIS].loc = GetShaderLocation(shader[ShaderIndex::BLUR], "axis");
+
+    uniforms[UniformIndex::WAVE_RESOLUTION].loc = GetShaderLocation(shader[ShaderIndex::WAVE], "iResolution");
+    uniforms[UniformIndex::WAVE_TIME].loc = GetShaderLocation(shader[ShaderIndex::WAVE], "iTime");
+
+    uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].loc = GetShaderLocation(shader[ShaderIndex::RAYTACER], "iResolution");
+    uniforms[UniformIndex::RAYTRACER_TIME].loc = GetShaderLocation(shader[ShaderIndex::RAYTACER], "iTime");
+    uniforms[UniformIndex::RAYTRACER_MOUSE_POS].loc = GetShaderLocation(shader[ShaderIndex::RAYTACER], "iMousePos");
 }
 
 void AssetsLoader::load() {

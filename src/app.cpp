@@ -27,7 +27,7 @@ void App::setup() {
 
 #endif
 
-    SetTraceLogLevel(LOG_ERROR);
+    // SetTraceLogLevel(LOG_ERROR);
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(800, 800, "Unamed Game");

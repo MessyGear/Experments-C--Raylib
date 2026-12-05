@@ -156,6 +156,8 @@ namespace Utils {
     Rectangle getScreenRect();
     Vector2 getScreenSizeV();
 
+    Vector2 getMousePosForOpenGL();
+
     std::string formatZeros(int num, int width);
     extern int fontSize;
 
@@ -207,6 +209,8 @@ enum LogType {
 namespace Terminal {
 
     void log(std::string data, LogType logtype = INFO);
+
+    void clear();
 }
 
 namespace Mouse {
@@ -259,6 +263,11 @@ namespace Mouse {
 
 #define UP_SAMPLING_FRAG_PATH (const char *) "../shaders/up_sampling.frag"
 #define DOWN_SAMPLING_FRAG_PATH (const char *) "../shaders/down_sampling.frag"
+
+#define WAVE_FRAG_PATH (const char *) "../shaders/wave.frag"
+
+#define RAYTRACER_FRAG_PATH (const char *) "../shaders/raytracer.frag"
+
 
 #define HORIZONTAL_VEC (Vector2) {1.0f, 0.0f} 
 #define VERTICAL_VEC (Vector2) {0.0f, 1.0f} 
