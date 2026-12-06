@@ -21,7 +21,7 @@ void Game::handleUpdating() {
         ClearBackground(BLACK);
 
         // updateGame();
-        applyFX();
+        applyGraphics();
 
 #if ENABLE_RENDERDOC
 
@@ -58,15 +58,18 @@ void Game::updateGame() {
     world.setpickedTile((TileType) Utils::selectedtileTypeIndex);
 }
 
-void Game::applyFX() {    
+void Game::applyGraphics() {    
 
     // Hot-code reload shaders
+
+#if DEBUG_ENABLED
 
     if(IsKeyPressed(KEY_L)) {
 
         Terminal::clear();
         Shaders::compileShaders();
     }
+#endif
 
     renderer.beginTargetRender();
     {
@@ -76,7 +79,7 @@ void Game::applyFX() {
     }
     renderer.endTargetRender();
 
-    renderer.setCurrentShader((ShaderIndex) ShaderIndex::RAYTACER);
+    renderer.setCurrentShader((ShaderIndex) Utils::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
 
     renderer.drawResult();

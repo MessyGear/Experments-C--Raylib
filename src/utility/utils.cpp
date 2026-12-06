@@ -16,7 +16,7 @@ int Utils::selectedtileTypeIndex = 0;
 Color const Utils::testColor = {255, 0, 0, 100};
 float Utils::deltaTimeIt = 0.0f;
 bool Utils::hackerMode = false;
-int Utils::shaderIndex = 3;
+int Utils::shaderIndex = 7;
 
 #if DEBUG_ENABLED
 
@@ -124,6 +124,14 @@ bool Utils::isSameXY(const Vector2 aObject, const Vector2 bObject, const Vector2
             aObject.x == bObject2.x &&
             aObject.y == bObject2.y
         )
+    );
+}
+
+bool Utils::isSameXorY(const Vector2 aObject, const Vector2 bObject) {
+
+    return (
+        aObject.x == bObject.x ||
+        aObject.y == bObject.y
     );
 }
 

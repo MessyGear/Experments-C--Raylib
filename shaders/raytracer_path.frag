@@ -5,6 +5,8 @@ uniform float iTime;
 in vec2 fragTexCoord;
 out vec4 outputColor;
 
+// Burrowed from github
+
 #define MAX_STEPS 100
 #define MAX_DIST 100.0
 #define SURF_DIST 0.01

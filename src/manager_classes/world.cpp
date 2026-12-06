@@ -9,7 +9,7 @@ void World::updateTiles(const Vector2 cameraMovement) {
 
     // Camera movement is opposite to player movement -> Fake Scrolling used since the 1900s
 
-    if(cameraMovement != (Vector2) {0, 0}) {
+    if(!Utils::isSameXorY(cameraMovement, {0, 0})) {
 
         for(Tile &tile : tiles) {
 
@@ -27,8 +27,11 @@ void World::update(const Vector2 cameraMovement) {
 
     updateTiles(cameraMovement);
 
-    if(cameraMovement != (Vector2) {0, 0})
-        worldPos <<= cameraMovement * GetFrameTime();
+    if(Utils::isSameXorY(cameraMovement, {0, 0})) {
+
+        worldPos.x += cameraMovement.x * GetFrameTime();
+        worldPos.y += cameraMovement.y * GetFrameTime();
+    }
 
 #if DEBUG_ENABLED
 
@@ -48,7 +51,7 @@ std::vector<Tile> &World::giveTiles() {
 
 void World::dev_tilePlacer() {
 
-    if((GetMouseDelta() != (Vector2) {0, 0}) || worldPos != tempWorldVec) {
+    if((!Utils::isSameXorY(GetMouseDelta(), {0, 0})) || !Utils::isSameXorY(worldPos, tempWorldVec)) {
 
         tempWorldVec = worldPos;
 

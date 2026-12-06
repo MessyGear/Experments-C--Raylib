@@ -10,7 +10,7 @@
     Check Json file for more info
 
     In: #define ENABLE_RENDERDOC true 
-    Replcae with: with #define ENABLE_RENDERDOC false
+    Replace with: with #define ENABLE_RENDERDOC false
 */
 
 #define GET_VAR_NAME(var) {#var}
@@ -40,76 +40,6 @@
 // 200 Tiles -> World Size
 
 #define WORLD_SIZE 200
-
-// Some C++ operator magic
-
-inline Vector2 operator<<=(Vector2 &v1, const Vector2 &v2) {
-
-    v1.x += v2.x;
-    v1.y += v2.y;
-    return v1;
-}
-
-inline Vector2 operator*(Vector2 vec, const float numf) {
-
-    vec.x *= numf;
-    vec.y *= numf;
-    return vec;
-}
-
-inline Vector2 operator*(Vector2 vec1, Vector2 vec2) {
-
-    vec1.x *= vec2.x;
-    vec1.y *= vec2.y;
-    return vec1;
-}
-
-inline Vector2 operator+(Vector2 vec1, Vector2 vec2) {
-
-    vec1.x += vec2.x;
-    vec1.y += vec2.y;
-    return vec1;
-}
-
-inline Vector2 operator/(Vector2 vec1, const float num) {
-
-    vec1.x /= num;
-    vec1.y /= num;
-    return vec1;
-}
-
-inline Vector2 operator/=(Vector2 &vec1, const float num) {
-
-    vec1.x /= num;
-    vec1.y /= num;
-    return vec1;
-}
-
-inline Vector2 operator>>=(Vector2 &v1, const Vector2 &v2) {
-
-    v1.x -= v2.x;
-    v1.y -= v2.y;
-    return v1;
-}
-
-// I wanna do something else than coding, It really is a concern. 
-
-inline bool operator!=(const Vector2 &v1, const Vector2 &v2) {
-
-    return (v1.x != v2.x || v1.y != v2.y);
-}
-
-inline bool operator==(const Vector2 &v1, const Vector2 &v2) {
-
-    return (v1.x == v2.x && v1.y == v2.y);
-}
-
-inline Rectangle operator<<=(Rectangle &v1, const Vector2 &v2) {
-
-    v1.x += v2.x;
-    v1.y += v2.y;
-    return v1;
-}
 
 struct Input {
 
@@ -164,7 +94,9 @@ namespace Utils {
     bool isSameXY(const Rectangle aObject, const Rectangle bObject);
     bool isSameXY(const Vector2 aObject, const Vector2 bObject);
     bool isSameXY(const Vector2 aObject, const Vector2 bObject, const Vector2 bObject2);
-    
+
+    bool isSameXorY(const Vector2 aObject, const Vector2 bObject);
+
     void collisionActionX(Rectangle &aObject, const Rectangle ahitBox, const Rectangle bHitBox, Vector2 &aVelocity, bool resetVelocity = true);
     void collisionActionY(Rectangle &aObject, const Rectangle ahitBox, const Rectangle bHitBox, Vector2 &aVelocity, bool resetVelocity = true);
     
@@ -281,6 +213,7 @@ namespace Mouse {
 
 #define PLAYER_LIGHT_OFFSET (Vector2) {45.0f, -45.0f}
 
+#define LOCATION_NULL -1
 
 
 #if DEBUG_ENABLED

@@ -40,7 +40,7 @@ class Game {
         void gameLoop();
         void updateGame();
 
-        void applyFX();
+        void applyGraphics();
 
         NKHandler nkHandler;
 

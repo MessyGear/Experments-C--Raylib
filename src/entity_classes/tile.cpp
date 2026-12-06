@@ -23,7 +23,8 @@ void Tile::move(const Vector2 newVelocity) {
 
     velocity = newVelocity;
 
-    object <<= velocity * GetFrameTime();
+    object.x += velocity.x * GetFrameTime();
+    object.y += velocity.y * GetFrameTime();
 
     velocity = {0, 0};
 }

@@ -27,7 +27,10 @@ void App::setup() {
 
 #endif
 
-    // SetTraceLogLevel(LOG_ERROR);
+#if !DEBUG_ENBALED
+
+    // SetTraceLogLevel(LOG_NONE);
+#endif
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(800, 800, "Unamed Game");
@@ -41,9 +44,9 @@ void App::setup() {
     SetTargetFPS(60);
     InitAudioDevice();
     
-    UnloadImage(favicon);
-
     AssetsLoader::load();
     UI::init();
+
+    UnloadImage(favicon);
 }
 

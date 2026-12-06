@@ -64,21 +64,140 @@ void __stdcall Shaders::compileShaders() {
 
 void Shaders::_getUniforms() {
 
-    uniforms[UniformIndex::DOWN_SAMPLE_TEXTURE_SIZE].loc = GetShaderLocation(shader[ShaderIndex::DOWN_SAMPLING], "textureSize");
-    uniforms[UniformIndex::UP_SAMPLE_TEXTURE_SIZE].loc = GetShaderLocation(shader[ShaderIndex::UP_SAMPLING], "textureSize");
+    _setUniformsStr();
 
-    uniforms[UniformIndex::FOG_WINDOW_SIZE].loc = GetShaderLocation(shader[ShaderIndex::FOG], "screenSize");
-    uniforms[UniformIndex::FOG_POS].loc = GetShaderLocation(shader[ShaderIndex::FOG], "position");
-    uniforms[UniformIndex::FOG_TIME].loc = GetShaderLocation(shader[ShaderIndex::FOG], "time");
+    for(int i = 0; i < uniforms.size(); i++) {
 
-    uniforms[UniformIndex::BLUR_AXIS].loc = GetShaderLocation(shader[ShaderIndex::BLUR], "axis");
+        const UniformIndex unifromIndex = (UniformIndex) i;
 
-    uniforms[UniformIndex::WAVE_RESOLUTION].loc = GetShaderLocation(shader[ShaderIndex::WAVE], "iResolution");
-    uniforms[UniformIndex::WAVE_TIME].loc = GetShaderLocation(shader[ShaderIndex::WAVE], "iTime");
+        uniforms[unifromIndex].loc = GetShaderLocation(
+            Shaders::shader[uniforms[unifromIndex].shader], 
+            uniforms[unifromIndex].name.c_str()
+        );
+    }
+}
 
-    uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].loc = GetShaderLocation(shader[ShaderIndex::RAYTACER], "iResolution");
-    uniforms[UniformIndex::RAYTRACER_TIME].loc = GetShaderLocation(shader[ShaderIndex::RAYTACER], "iTime");
-    uniforms[UniformIndex::RAYTRACER_MOUSE_POS].loc = GetShaderLocation(shader[ShaderIndex::RAYTACER], "iMousePos");
+void Shaders::_setUniformsStr() {
+
+    uniforms[UniformIndex::DOWN_SAMPLE_TEXTURE_SIZE] = {
+        LOCATION_NULL, nullptr, "textureSize", ShaderIndex::DOWN_SAMPLING
+    };
+    uniforms[UniformIndex::UP_SAMPLE_TEXTURE_SIZE] = {
+        LOCATION_NULL, nullptr, "textureSize", ShaderIndex::UP_SAMPLING
+    };
+    uniforms[UniformIndex::FOG_WINDOW_SIZE] = {
+        LOCATION_NULL, nullptr, "screenSize", ShaderIndex::FOG
+    };
+    uniforms[UniformIndex::FOG_POS] = {
+        LOCATION_NULL, nullptr, "position", ShaderIndex::FOG
+    };
+    uniforms[UniformIndex::FOG_TIME] = {
+        LOCATION_NULL, nullptr, "time", ShaderIndex::FOG
+    };
+    uniforms[UniformIndex::BLUR_AXIS] = {
+        LOCATION_NULL, nullptr, "axis", ShaderIndex::BLUR
+    };
+    uniforms[UniformIndex::WAVE_RESOLUTION] = {
+        LOCATION_NULL, nullptr, "iResolution", ShaderIndex::WAVE
+    };
+    uniforms[UniformIndex::WAVE_TIME] = {
+        LOCATION_NULL, nullptr, "iTime", ShaderIndex::WAVE
+    };
+    uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE] = {
+        LOCATION_NULL, nullptr, "iResolution", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_TIME] = {
+        LOCATION_NULL, nullptr, "iTime", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_MOUSE_POS] = {
+        LOCATION_NULL, nullptr, "iMousePos", ShaderIndex::RAYTACER
+    };
+
+    // Lights, Camera, Action!
+
+    uniforms[UniformIndex::RAYTRACER_NUM_OF_LIGHTS] = {
+        LOCATION_NULL, nullptr, "iNumOfLights", ShaderIndex::RAYTACER
+    };
+
+    uniforms[UniformIndex::RAYTRACER_LIGHT_1_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[0].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_1_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[0].color", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_2_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[1].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_2_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[1].color", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_3_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[2].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_3_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[2].color", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_4_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[3].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_4_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[3].color", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_5_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[4].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_5_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[4].color", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_6_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[5].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_6_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[5].color", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_7_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[6].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_7_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[6].color", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_8_POS] = {
+        LOCATION_NULL, nullptr, "iLightSources[7].position", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_LIGHT_8_COLOR] = {
+        LOCATION_NULL, nullptr, "iLightSources[7].color", ShaderIndex::RAYTACER
+    };
+
+    // There's the Objects, Yum!
+
+    uniforms[UniformIndex::RAYTRACER_NUM_OBJECTS] = {
+        LOCATION_NULL, nullptr, "iNumOfObjects", ShaderIndex::RAYTACER
+    };
+
+    uniforms[UniformIndex::RAYTRACER_RECT_1] = {
+        LOCATION_NULL, nullptr, "iObjects[0]", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_RECT_2] = {
+        LOCATION_NULL, nullptr, "iObjects[1]", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_RECT_3] = {
+        LOCATION_NULL, nullptr, "iObjects[2]", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_RECT_4] = {
+        LOCATION_NULL, nullptr, "iObjects[3]", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_RECT_5] = {
+        LOCATION_NULL, nullptr, "iObjects[4]", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_RECT_6] = {
+        LOCATION_NULL, nullptr, "iObjects[5]", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_RECT_7] = {
+        LOCATION_NULL, nullptr, "iObjects[6]", ShaderIndex::RAYTACER
+    };
+    uniforms[UniformIndex::RAYTRACER_RECT_8] = {
+        LOCATION_NULL, nullptr, "iObjects[7]", ShaderIndex::RAYTACER
+    };
 }
 
 void AssetsLoader::load() {

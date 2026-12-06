@@ -39,15 +39,49 @@ enum class UniformIndex {
     WAVE_RESOLUTION,
     WAVE_TIME,
 
+    // It the only way I could think of
+
     RAYTRACER_WINDOW_SIZE,
     RAYTRACER_MOUSE_POS,
-    RAYTRACER_TIME
+    RAYTRACER_TIME,
+    
+    RAYTRACER_NUM_OF_LIGHTS,
+
+    RAYTRACER_LIGHT_1_POS,
+    RAYTRACER_LIGHT_1_COLOR,
+    RAYTRACER_LIGHT_2_POS,
+    RAYTRACER_LIGHT_2_COLOR,
+    RAYTRACER_LIGHT_3_POS,
+    RAYTRACER_LIGHT_3_COLOR,
+    RAYTRACER_LIGHT_4_POS,
+    RAYTRACER_LIGHT_4_COLOR,
+    RAYTRACER_LIGHT_5_POS,
+    RAYTRACER_LIGHT_5_COLOR,
+    RAYTRACER_LIGHT_6_POS,
+    RAYTRACER_LIGHT_6_COLOR,
+    RAYTRACER_LIGHT_7_POS,
+    RAYTRACER_LIGHT_7_COLOR,
+    RAYTRACER_LIGHT_8_POS,
+    RAYTRACER_LIGHT_8_COLOR,
+
+    RAYTRACER_NUM_OBJECTS,
+
+    RAYTRACER_RECT_1,
+    RAYTRACER_RECT_2,
+    RAYTRACER_RECT_3,
+    RAYTRACER_RECT_4,
+    RAYTRACER_RECT_5,
+    RAYTRACER_RECT_6,
+    RAYTRACER_RECT_7,
+    RAYTRACER_RECT_8,
 };
 
 struct Uniform {
 
     int loc;
     void *data;
+    std::string name;
+    ShaderIndex shader;
 };
 
 struct TextureData {
@@ -85,4 +119,5 @@ namespace Shaders {
     void __stdcall  compileShaders();
 
     void _getUniforms();
+    void _setUniformsStr();
 }

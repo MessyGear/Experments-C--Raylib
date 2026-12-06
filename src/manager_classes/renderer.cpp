@@ -53,6 +53,8 @@ bool RendererDebugger::isRenderDocFrameCapturing() {
 
 #endif
 
+ShaderIndex Renderer::currentShader = ShaderIndex::BLUR;
+
 Renderer::Renderer() {
 
     initBuffers();
@@ -124,34 +126,25 @@ void Renderer::applyShader(Vector2 playerVelArg) {
             // X-axis bluring
 
             Vector2 axis = {1.0f, 0.0f};
-            Shaders::uniforms[UniformIndex::BLUR_AXIS].data = &axis;
-
-            SetShaderValueV(
-                Shaders::shader[currentShader],
-                Shaders::uniforms[UniformIndex::BLUR_AXIS].loc,
-                Shaders::uniforms[UniformIndex::BLUR_AXIS].data,
-                SHADER_UNIFORM_VEC2, 1
-            );
-
-            applyShaderToBuffer(0, 1);
+            applyShaderUniformV(UniformIndex::BLUR_AXIS, &axis);
+            applyShaderToBufferWithDifferentSizes(TARGET_BUFFER, 2);
 
             // Y-axis bluring
 
             axis = {0.0f, 1.0f};
-            Shaders::uniforms[UniformIndex::BLUR_AXIS].data = &axis;
-
-            SetShaderValueV(
-                Shaders::shader[currentShader],
-                Shaders::uniforms[UniformIndex::BLUR_AXIS].loc,
-                Shaders::uniforms[UniformIndex::BLUR_AXIS].data,
-                SHADER_UNIFORM_VEC2, 1
-            );
-
-            applyShaderToBuffer(0, 0);
+            Shaders::uniforms[UniformIndex::BLUR_AXIS].data = &axis;   
+            applyShaderToBufferWithDifferentSizes(2, 3);
 
             // Merge Y-axis and X-axis Textures Together
 
-            blendBuffers(0, 1, NUM_OF_RENDER_BUFFERS - 1);
+            blendBuffersWithDifferentSizes(3, 2);
+            copyBuffer(2, TARGET_BUFFER);
+
+            // This code runs slower (the one commented) than the other one!
+
+            // copyBuffer(2, TARGET_BUFFER);
+            // copyBuffer(3, TARGET_BUFFER);
+
             break;
         }
 
@@ -173,60 +166,17 @@ void Renderer::applyShader(Vector2 playerVelArg) {
             EndBlendMode();
 
             // Render with exposure
-
-            BeginTextureMode(renderBuffers[TARGET_BUFFER]);
-            {
-               
-                ClearBackground(BLACK);
-                // Latin for spread of distance.     
-                BeginShaderMode(Shaders::shader[ShaderIndex::BLOOM_FŬSI]);
-                {
-                    DrawTexturePro(
-                        renderBuffers[1].texture,
-                        {
-                            0, 0,
-                            (float) renderBuffers[1].texture.width,
-                            -(float) renderBuffers[1].texture.height                        
-                        },
-                        {
-                            0, 0,
-                            (float) renderBuffers[TARGET_BUFFER].texture.width,
-                            -(float) renderBuffers[TARGET_BUFFER].texture.height
-                        },
-                        {0, 0}, 0.0f,
-                        WHITE
-                    );
-                }
-                EndShaderMode();
-            }
-            EndTextureMode();
-
+            applyShaderToBufferWithDifferentSizes(1, TARGET_BUFFER);
             break;
         }
 
         case ShaderIndex::WAVE: {
 
             Vector2 windowSize = Utils::getScreenSizeV();
-
-            Shaders::uniforms[UniformIndex::WAVE_RESOLUTION].data = &windowSize;
-
-            SetShaderValueV(
-                Shaders::shader[ShaderIndex::WAVE],
-                Shaders::uniforms[UniformIndex::WAVE_RESOLUTION].loc,
-                Shaders::uniforms[UniformIndex::WAVE_RESOLUTION].data,
-                SHADER_UNIFORM_VEC2, 1
-            );
+            applyShaderUniformV(UniformIndex::WAVE_RESOLUTION, &windowSize);
 
             float time = GetTime();
-
-            Shaders::uniforms[UniformIndex::WAVE_TIME].data = &time;
-
-            SetShaderValue(
-                Shaders::shader[ShaderIndex::WAVE],
-                Shaders::uniforms[UniformIndex::WAVE_TIME].loc,
-                Shaders::uniforms[UniformIndex::WAVE_TIME].data,
-                SHADER_UNIFORM_FLOAT
-            );
+            applyShaderUniform(UniformIndex::WAVE_TIME, &time);
 
             applyShaderDirectly = true;
             break;
@@ -234,40 +184,66 @@ void Renderer::applyShader(Vector2 playerVelArg) {
 
         case ShaderIndex::RAYTACER: {
 
+            // Need to use OpenGL cords, I'll write something to fix that.
+
             Vector2 windowSize = Utils::getScreenSizeV();
-
-            Shaders::uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].data = &windowSize;
-
-            SetShaderValueV(
-                Shaders::shader[ShaderIndex::RAYTACER],
-                Shaders::uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].loc,
-                Shaders::uniforms[UniformIndex::RAYTRACER_WINDOW_SIZE].data,
-                SHADER_UNIFORM_VEC2, 1
-            );
+            applyShaderUniformV(UniformIndex::RAYTRACER_WINDOW_SIZE, &windowSize);
 
             float time = GetTime();
-
-            Shaders::uniforms[UniformIndex::RAYTRACER_TIME].data = &time;
-
-            SetShaderValue(
-                Shaders::shader[ShaderIndex::RAYTACER],
-                Shaders::uniforms[UniformIndex::RAYTRACER_TIME].loc,
-                Shaders::uniforms[UniformIndex::RAYTRACER_TIME].data,
-                SHADER_UNIFORM_FLOAT
-            );
+            applyShaderUniform(UniformIndex::RAYTRACER_TIME, &time);
 
             Vector2 mousePos = Utils::getMousePosForOpenGL();
-
-            Shaders::uniforms[UniformIndex::RAYTRACER_MOUSE_POS].data = &mousePos;
-
-            SetShaderValueV(
-                Shaders::shader[ShaderIndex::RAYTACER],
-                Shaders::uniforms[UniformIndex::RAYTRACER_MOUSE_POS].loc,
-                Shaders::uniforms[UniformIndex::RAYTRACER_MOUSE_POS].data,
-                SHADER_UNIFORM_VEC2, 1
+            applyShaderUniformV(UniformIndex::RAYTRACER_MOUSE_POS, &mousePos);
+            
+            int numOfLights = 1;
+            applyShaderUniform(
+                UniformIndex::RAYTRACER_NUM_OF_LIGHTS, &numOfLights,
+                ShaderIndex::RAYTACER, SHADER_UNIFORM_INT
             );
 
-            applyShaderDirectly = true;
+            Vector2 lightPos = {sinf(GetTime()), 0.8f};
+            applyShaderUniformV(UniformIndex::RAYTRACER_LIGHT_1_POS, &lightPos);
+
+            Vector3 lightColor = {1.0f, 0.0f, 0.0f};
+            applyShaderUniformV(
+                UniformIndex::RAYTRACER_LIGHT_1_COLOR, 
+                &lightColor, ShaderIndex::RAYTACER, 
+                SHADER_UNIFORM_VEC3
+            );
+
+            Vector2 light2Pos = {sinf(GetTime()), 0.2f};
+            applyShaderUniformV(UniformIndex::RAYTRACER_LIGHT_2_POS, &light2Pos);
+
+            Vector3 light2Color = {0.0f, 0.5f, 0.0f};
+            applyShaderUniformV(
+                UniformIndex::RAYTRACER_LIGHT_2_COLOR, 
+                &light2Color, ShaderIndex::RAYTACER, 
+                SHADER_UNIFORM_VEC3
+            );
+
+            int objects = 2;
+            applyShaderUniform(
+                UniformIndex::RAYTRACER_NUM_OBJECTS,
+                &objects, ShaderIndex::RAYTACER,
+                SHADER_UNIFORM_INT
+            );
+
+            Vector4 rect = {0.5, 0.5, 0.1, 0.1};
+            applyShaderUniformV(
+                UniformIndex::RAYTRACER_RECT_2,
+                &rect, ShaderIndex::RAYTACER,
+                SHADER_UNIFORM_VEC4
+            );
+
+            Vector4 rect2 = {0.8, 0.2, 0.1, 0.1};
+            applyShaderUniformV(
+                UniformIndex::RAYTRACER_RECT_1,
+                &rect2, ShaderIndex::RAYTACER,
+                SHADER_UNIFORM_VEC4
+            );
+
+            applyShaderToSelfBuffer(1);
+            copyBuffer(1, TARGET_BUFFER);
             break;
         }
     }
@@ -282,48 +258,50 @@ void Renderer::drawResult() {
         return;
     }
 
-    if(currentShader == ShaderIndex::BLOOM_FŬSI) {
-
-        DrawTextureRec(
-            renderBuffers[TARGET_BUFFER].texture,
-            {
-                0, 0, 
-                (float) renderBuffers[TARGET_BUFFER].texture.width, 
-                -(float) renderBuffers[TARGET_BUFFER].texture.height
-            }, {0, 0}, 
-            WHITE
-        );
-        return;
-    }
-
     DrawTextureRec(
-        renderBuffers[NUM_OF_RENDER_BUFFERS - 1].texture,
+        renderBuffers[TARGET_BUFFER].texture,
         {
             0, 0, 
-            (float) renderBuffers[NUM_OF_RENDER_BUFFERS - 1].texture.width, 
-            -(float) renderBuffers[NUM_OF_RENDER_BUFFERS - 1].texture.height
+            (float) renderBuffers[TARGET_BUFFER].texture.width, 
+            -(float) renderBuffers[TARGET_BUFFER].texture.height
         }, {0, 0}, 
         WHITE
     );
-
 }
 
 void Renderer::applyShaderToBuffer(int inputBuffer, int outputBuffer) {
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
-
         BeginShaderMode(Shaders::shader[currentShader]);
         {
-            DrawTextureRec(
-                renderBuffers[inputBuffer].texture,
-                {
-                    0, 0, 
-                    (float) renderBuffers[inputBuffer].texture.width, 
-                    -(float) renderBuffers[inputBuffer].texture.height
-                }, {0, 0}, 
-                WHITE
-            );
+            drawBuffer(inputBuffer);
+        }
+        EndShaderMode();
+    }
+    EndTextureMode();
+}
+
+void Renderer::applyShaderToBufferWithDifferentSizes(int inputBuffer, int outputBuffer) {
+
+    BeginTextureMode(renderBuffers[outputBuffer]);
+    {
+        BeginShaderMode(Shaders::shader[currentShader]);
+        {
+            drawBufferWithDifferentSizes(inputBuffer, outputBuffer);
+        }
+        EndShaderMode();
+    }
+    EndTextureMode();
+}
+
+void Renderer::applyShaderToSelfBuffer(int inputBuffer) {
+
+    BeginTextureMode(renderBuffers[inputBuffer]);
+    {
+        BeginShaderMode(Shaders::shader[currentShader]);
+        {
+            drawBuffer(inputBuffer);
         }
         EndShaderMode();
     }
@@ -356,7 +334,7 @@ RenderTexture2D Renderer::LoadHDRRender(int width, int height) {
     // Load an empty framebuffer
     tempBuffer.id = rlLoadFramebuffer(); 
 
-    if (tempBuffer.id > 0) {
+    if(tempBuffer.id > 0) {
         rlEnableFramebuffer(tempBuffer.id);
 
         // Create color texture (default to RGBA)
@@ -406,44 +384,40 @@ RenderTexture2D Renderer::LoadHDRRender(int width, int height) {
             );
 
         rlDisableFramebuffer();
-    }else
+    } else 
         TRACELOG(LOG_WARNING, "FBO: renderBuffer object can not be created");
 
     // I use windows btw, sorry for flexing. :)
 
-    SetTextureFilter( tempBuffer.texture, TEXTURE_FILTER_BILINEAR );
-    SetTextureWrap( tempBuffer.texture, TEXTURE_WRAP_CLAMP );
+    SetTextureFilter(tempBuffer.texture, TEXTURE_FILTER_BILINEAR);
+    SetTextureWrap(tempBuffer.texture, TEXTURE_WRAP_CLAMP);
 
     return tempBuffer;
 }
 
-void Renderer::blendBuffers(int inputBuffer1, int inputBuffer2, int outputBuffer) {
+void Renderer::blendBuffers(int inputBuffer, int outputBuffer) {
+
+    // The texture.height it negative since OpenGL flips y-axis. LOL
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
+        BeginBlendMode(BLEND_ADDITIVE);
+        {
+            drawBuffer(inputBuffer);
+        }
+        EndBlendMode();
+    }
+    EndTextureMode();
+}
 
-        // The texture.height it negative since OpenGL flips y-axis. LOL
+void Renderer::blendBuffersWithDifferentSizes(int inputBuffer, int outputBuffer) {
 
-        DrawTextureRec(
-            renderBuffers[inputBuffer1].texture,
-            {
-                0, 0, 
-                (float) renderBuffers[inputBuffer1].texture.width, 
-                -(float) renderBuffers[inputBuffer1].texture.height
-            }, {0, 0}, 
-            WHITE
-        );
-
-        DrawTextureRec(
-            renderBuffers[inputBuffer2].texture,
-            {
-                0, 0, 
-                (float) renderBuffers[inputBuffer2].texture.width, 
-                -(float) renderBuffers[inputBuffer2].texture.height
-            }, {0, 0}, 
-            WHITE
-        );
-
+    BeginTextureMode(renderBuffers[outputBuffer]);
+    {
+        BeginBlendMode(BLEND_ADDITIVE);
+        {
+            drawBufferWithDifferentSizes(inputBuffer, outputBuffer);
+        }
         EndBlendMode();
     }
     EndTextureMode();
@@ -454,58 +428,24 @@ void Renderer::initBuffers() {
     // Some Vendors can struggle with this many buffers. Use lower when in OpenGL-ES
     renderBuffers[TARGET_BUFFER] = LoadRenderTexture(GetScreenWidth(), GetScreenHeight());
 
-    Vector2 bufferSize = Utils::getScreenSizeV() / 2.0f;
+    Vector2 bufferSize = {Utils::getScreenSizeV().x / 2.0f, Utils::getScreenSizeV().y / 2.0f};
 
     for(int i = 1; i < NUM_OF_RENDER_BUFFERS; i++) {
 
         renderBuffers[i] = LoadHDRRender(bufferSize.x, bufferSize.y);
 
-        bufferSize /= 2.0f;
+        bufferSize.x /= 2.0f;
+        bufferSize.y /= 2.0f;
     }
 }
 
 void Renderer::copyBuffer(int inputBuffer, int outputBuffer) {
 
-    BeginTextureMode(renderBuffers[outputBuffer]);
-    {
-        DrawTexturePro(
-            renderBuffers[inputBuffer].texture,
-            {
-                0, 0,
-                (float) renderBuffers[inputBuffer].texture.width,
-                -(float) renderBuffers[inputBuffer].texture.height
-            },
-            {
-                0, 0, 
-                (float) renderBuffers[outputBuffer].texture.width, 
-                -(float) renderBuffers[outputBuffer].texture.height
-            }, 
-            {0, 0}, 0.0f,
-            WHITE
-        );
-    }
-    EndTextureMode();
-}
-
-void Renderer::copyBufferWithBrightness(int inputBuffer, int outputBuffer) {
+    // The buffers can have different sizes
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
-        DrawTexturePro(
-            renderBuffers[inputBuffer].texture,
-            {
-                0, 0,
-                (float) renderBuffers[inputBuffer].texture.width,
-                -(float) renderBuffers[inputBuffer].texture.height
-            },
-            {
-                0, 0, 
-                (float) renderBuffers[outputBuffer].texture.width, 
-                -(float) renderBuffers[outputBuffer].texture.height
-            }, 
-            {0, 0}, 0.0f,
-            ColorBrightness(WHITE, 0.0f)
-        );
+        drawBufferWithDifferentSizes(inputBuffer, outputBuffer);
     }
     EndTextureMode();
 }
@@ -519,7 +459,7 @@ void Renderer::copyBufferWithDifferentSizes(int inputBuffer, int outputBuffer) {
             {
                 0, 0,
                 (float) renderBuffers[inputBuffer].texture.width,
-                (float) renderBuffers[inputBuffer].texture.height,
+                -(float) renderBuffers[inputBuffer].texture.height,
             },
             {
                 0, 0, 
@@ -540,34 +480,14 @@ void Renderer::downSampleBuffer(int inputBuffer, int outputBuffer) {
         (float) renderBuffers[outputBuffer].texture.height
     };
 
-    Shaders::uniforms[UniformIndex::DOWN_SAMPLE_TEXTURE_SIZE].data = &bufferSize;
-
-    SetShaderValueV(
-        Shaders::shader[ShaderIndex::DOWN_SAMPLING],
-        Shaders::uniforms[UniformIndex::DOWN_SAMPLE_TEXTURE_SIZE].loc,
-        Shaders::uniforms[UniformIndex::DOWN_SAMPLE_TEXTURE_SIZE].data,
-        SHADER_UNIFORM_VEC2, 1
-    );
+    applyShaderUniformV(UniformIndex::DOWN_SAMPLE_TEXTURE_SIZE, &bufferSize, ShaderIndex::DOWN_SAMPLING);
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
         ClearBackground(BLACK);
         BeginShaderMode(Shaders::shader[ShaderIndex::DOWN_SAMPLING]);
         {
-            DrawTexturePro(
-                renderBuffers[inputBuffer].texture,
-                {
-                    0, 0,
-                    (float) renderBuffers[inputBuffer].texture.width,
-                    -(float) renderBuffers[inputBuffer].texture.height,
-                },
-                {
-                    0, 0,
-                    (float) renderBuffers[outputBuffer].texture.width,
-                    (float) renderBuffers[outputBuffer].texture.height,
-                }, {0, 0}, 0.0f,
-                WHITE
-            );
+            drawBufferWithDifferentSizes(inputBuffer, outputBuffer);
         }
         EndShaderMode();
     }   
@@ -583,36 +503,81 @@ void Renderer::upSampleBuffer(int inputBuffer, int outputBuffer) {
         (float) renderBuffers[outputBuffer].texture.height
     };
 
-    Shaders::uniforms[UniformIndex::UP_SAMPLE_TEXTURE_SIZE].data = &bufferSize;
-
-    SetShaderValueV(
-        Shaders::shader[ShaderIndex::UP_SAMPLING],
-        Shaders::uniforms[UniformIndex::UP_SAMPLE_TEXTURE_SIZE].loc,
-        Shaders::uniforms[UniformIndex::UP_SAMPLE_TEXTURE_SIZE].data,
-        SHADER_UNIFORM_VEC2, 1
-    );                                                          
+    applyShaderUniformV(UniformIndex::UP_SAMPLE_TEXTURE_SIZE, &bufferSize, ShaderIndex::UP_SAMPLING);                                                         
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
         BeginShaderMode(Shaders::shader[ShaderIndex::UP_SAMPLING]);
         {
-            DrawTexturePro(
-                renderBuffers[inputBuffer].texture,
-                {
-                    0, 0,
-                    (float) renderBuffers[inputBuffer].texture.width,
-                    -(float) renderBuffers[inputBuffer].texture.height,
-                },
-                {
-                    0, 0,
-                    (float) renderBuffers[outputBuffer].texture.width,
-                    (float) renderBuffers[outputBuffer].texture.height,
-                }, 
-                {0, 0}, 0.0f,
-                WHITE
-            );
+            drawBufferWithDifferentSizes(inputBuffer, outputBuffer);
         }
         EndShaderMode();
     }   
     EndTextureMode();
+}
+
+void Renderer::drawBuffer(int inputBuffer) {
+
+    DrawTextureRec(
+        renderBuffers[inputBuffer].texture,
+        {
+            0, 0,
+            (float) renderBuffers[inputBuffer].texture.width,
+            -(float) renderBuffers[inputBuffer].texture.height,
+        },
+        {0, 0}, WHITE
+    );
+}
+
+void Renderer::drawBufferWithDifferentSizes(int inputBuffer, int outputBuffer) {
+
+    DrawTexturePro(
+        renderBuffers[inputBuffer].texture,
+        {
+            0, 0,
+            (float) renderBuffers[inputBuffer].texture.width,
+            -(float) renderBuffers[inputBuffer].texture.height,
+        },
+        {
+            0, 0,
+            (float) renderBuffers[outputBuffer].texture.width,
+            (float) renderBuffers[outputBuffer].texture.height,
+        }, 
+        {0, 0}, 0.0f,
+        WHITE
+    );
+}
+
+void Renderer::applyShaderUniform(
+    UniformIndex uniform, void *data, 
+    ShaderIndex shader, ShaderUniformDataType uniformType
+) {
+
+    // Hopefully no-scoping doesn't happen!
+
+    Shaders::uniforms[uniform].data = data;
+
+    SetShaderValue(
+        Shaders::shader[shader],
+        Shaders::uniforms[uniform].loc,
+        Shaders::uniforms[uniform].data,
+        uniformType
+    );
+}
+
+void Renderer::applyShaderUniformV(
+    UniformIndex uniform, void *data, 
+    ShaderIndex shader, ShaderUniformDataType uniformType
+) {
+
+    // Hopefully no-scoping doesn't happen!
+
+    Shaders::uniforms[uniform].data = data;
+
+    SetShaderValueV(
+        Shaders::shader[shader],
+        Shaders::uniforms[uniform].loc,
+        Shaders::uniforms[uniform].data,
+        uniformType, 1
+    );
 }

@@ -55,32 +55,42 @@ class Renderer {
 
         void drawResult();
 
+        static ShaderIndex currentShader;
+
         // RenderDoc - Debug Rendering Tool.
 
     private:
 
         void applyShaderToBuffer(int inputBuffer = 0, int outputBuffer = 1);
+        void applyShaderToBufferWithDifferentSizes(int inputBuffer = 0, int outputBuffer = 1);
+        void applyShaderToSelfBuffer(int inputBuffer);
 
         // Skips using mulitple buffers and just draws -> Gain Performance, when using low-end shaders
         void applyShaderToTarget();
 
         RenderTexture2D LoadHDRRender(int width, int height);
 
-        void blendBuffers(int inputBuffer1, int inputBuffer2, int outputBuffer);
+        void blendBuffers(int inputBuffer, int outputBuffer);
+        void blendBuffersWithDifferentSizes(int inputBuffer, int outputBuffer);
 
         void initBuffers();
 
         void copyBuffer(int inputBuffer, int outputBuffer);
-        void copyBufferWithBrightness(int inputBuffer, int outputBuffer);
-
         void copyBufferWithDifferentSizes(int inputBuffer, int outputBuffer);
 
         void downSampleBuffer(int inputBuffer, int outputBuffer);
         void upSampleBuffer(int inputBuffer, int outputBuffer);
 
+        void drawBuffer(int inputBuffer);
+        void drawBufferWithDifferentSizes(int inputBuffer, int outputBuffer);
+
+        
         bool applyShaderDirectly = false;
 
-        ShaderIndex currentShader;
+        void applyShaderUniform(UniformIndex uniform, void *data, ShaderIndex shader = currentShader, ShaderUniformDataType uniformType = SHADER_UNIFORM_FLOAT);
+        void applyShaderUniformV(UniformIndex uniform, void *data, ShaderIndex shader = currentShader, ShaderUniformDataType uniformType = SHADER_UNIFORM_VEC2);
+
+
 
         RenderTexture2D renderBuffers[NUM_OF_RENDER_BUFFERS];
 

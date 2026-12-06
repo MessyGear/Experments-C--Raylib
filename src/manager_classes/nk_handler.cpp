@@ -88,11 +88,9 @@ void NKHandler::updateElements() {
     nk_combobox(nk, tileItems, 4, &Utils::selectedtileTypeIndex, 20, {100, 100});
 
     nk_label(nk, "Shaders", NK_TEXT_LEFT);
-    Utils::shaderIndex = nk_slide_int(nk, 0, Utils::shaderIndex, sizeof(ShaderIndex), 1);
+    Utils::shaderIndex = nk_slide_int(nk, 0, Utils::shaderIndex, 8, 1);
 
     // Hacker mode, enables for player to go flying
 
     nk_checkbox_label(nk, "Hacker Mode", &Utils::hackerMode);
-
-
 }

@@ -56,8 +56,10 @@ void UI::drawBases(const Vector2 position, const Vector2 size, const BaseType ty
     for(float y = 0; y < size.y; y++) {
         for(float x = 0; x < size.x; x++) {
 
-            const Vector2 singleBasePos = Textures::texture[ImageIndex::GUI_PLATE].GetFrameSize() 
-            * (Vector2) {x, y} + position;
+            const Vector2 singleBasePos = {
+                Textures::texture[ImageIndex::GUI_PLATE].GetFrameSize().x * x + position.x,
+                Textures::texture[ImageIndex::GUI_PLATE].GetFrameSize().y * y + position.y,
+            };
 
             DrawTextureRec(
                 Textures::texture[ImageIndex::GUI_PLATE].texture,
