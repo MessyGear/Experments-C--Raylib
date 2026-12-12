@@ -1,6 +1,7 @@
 #pragma once
 #include <raylib.h>
 #include "sprite.hpp"
+#include <unordered_map>
 #include "../utility/assets.hpp"
 #include "../utility/utils.hpp"
 
@@ -11,6 +12,7 @@ class Tile : public Sprite {
         Tile(Vector2 position, TileType type);
 
         void update();
+        void draw();
         void move(const Vector2 newVelocity);
 
         Rectangle getHitBox() const { return hitBox; };
@@ -19,7 +21,6 @@ class Tile : public Sprite {
 
     private:
 
-        void draw();
         void updateHitBox();
 
         TileType type;

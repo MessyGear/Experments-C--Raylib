@@ -1,8 +1,10 @@
 #pragma once
 #include <raylib.h>
 #include <iostream>
+#include <unordered_map>
 #include <assert.h>
 #include <fstream>
+#include "../global/enums.hpp"
 
 /*
     Disable this if you don't have RenderDoc installed on your pc.
@@ -13,7 +15,7 @@
     Replace with: with #define ENABLE_RENDERDOC false
 */
 
-#define GET_VAR_NAME(var) {#var}
+
 
 #if DEBUG_ENABLED && _WIN32
 
@@ -50,46 +52,16 @@ struct Input {
 
 Input getInput();
 
-enum class FPSTYPE {
-
-   THIRTY_FPS = 0, // Can't write nums in enum!
-   SIXTY_FPS,
-   HUNDRED_AND_TWENTY_FPS,
-   MAXFPS
-};
-
-enum class Dir {
-
-    LEFT = 0,
-    RIGHT
-};
-
-enum class PlayerAnimState {
-
-    IDLE = 0,
-    WALK
-};
-
-enum class TileType {
-
-    WALL = 0,
-    CLOCK,
-    COUCH,
-    STAND
-};
 
 namespace Utils {
 
-    extern FPSTYPE fpsType;
-    extern float deltaTimeIt;
-    extern Color const testColor;
+
     Rectangle getScreenRect();
     Vector2 getScreenSizeV();
 
     Vector2 getMousePosForOpenGL();
 
     std::string formatZeros(int num, int width);
-    extern int fontSize;
 
     bool isSameXY(const Rectangle aObject, const Rectangle bObject);
     bool isSameXY(const Vector2 aObject, const Vector2 bObject);
@@ -106,18 +78,7 @@ namespace Utils {
 
     void exitApp(const std::string errorInfo);
 
-    extern Font font;
 
-    // Did this for emphasis
-
-    extern Rectangle THE_DEBUG_RECT;
-    extern Vector2 THE_DEBUG_VECTOR;
-    extern int selectedtileTypeIndex;
-
-    extern bool hackerMode;
-
-
-    extern int shaderIndex;
 
 #if DEBUG_ENABLED
 
@@ -161,19 +122,19 @@ namespace Mouse {
 
 #define MAX_AMOUNT_OF_IMAGES 2
 
-#define IMAGE_PLAYER_PATH "../assets/player/player.png"
+#define IMAGE_PLAYER_PATH "../assets/player/mushroom.png"
 #define IMAGE_PLAYER_MAX_FRAMES (Vector2) {8, 2}
 
-#define IMAGE_TILE_PATH "../assets/tiles/tile.png"
-#define IMAGE_TILE_MAX_FRAMES (Vector2) {4, 1}
+#define IMAGE_TILE_PATH "../assets/tiles/tileset.png"
+#define IMAGE_TILE_MAX_FRAMES (Vector2) {16, 17}
 
 #define IMAGE_GUI_PLATE_PATH "../assets/ui/gui_plates.png"
 #define IMAGE_GUI_PLATE_MAX_FRAMES (Vector2) {6, 10}
 
-#define PLAYER_IDLE_FRAME_DURATION 0.1f
-#define PLAYER_IDLE_MAX_FRAMES 5
+#define PLAYER_IDLE_FRAME_DURATION 0.15f
+#define PLAYER_IDLE_MAX_FRAMES 7
 
-#define PLAYER_WALK_FRAME_DURATION 0.09f
+#define PLAYER_WALK_FRAME_DURATION 0.15f
 #define PLAYER_WALK_MAX_FRAMES 8
 
 #define PLAYER_SPEED 500
@@ -181,7 +142,7 @@ namespace Mouse {
 #define GRAVITY 1800
 
 #define TILE_WALL_HITBOX_ADJ (Rectangle) {0, 188, 0, -190}
-#define PLAYER_HITBOX_ADJ (Rectangle) {15, 10, -57, 0}
+#define PLAYER_HITBOX_ADJ (Rectangle) {93, 93, -49, 0}
 #define COL_ADJUST 0.1f
 #define CAMERA_BOX_ADJ (Rectangle) {170, 268, 400, 400}
 

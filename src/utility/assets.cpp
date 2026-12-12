@@ -21,6 +21,10 @@ void Textures::loadTextures() {
         getScaledTexture(IMAGE_GUI_PLATE_PATH, GUI_SCALE),
         IMAGE_GUI_PLATE_MAX_FRAMES
     };
+
+    // Data for stuff
+
+    // Global::setData();
 }
 
 Texture2D Textures::getScaledTexture(std::string path, int scale) {

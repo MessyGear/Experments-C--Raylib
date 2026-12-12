@@ -8,9 +8,10 @@
 #include "utility/assets.hpp"
 #include "utility/data.hpp"
 #include "manager_classes/world.hpp"
-#include "manager_classes/nk_handler.hpp"
+#include "editors/nk_handler.hpp"
 #include "manager_classes/renderer.hpp"
 #include "ui/ui.hpp"
+#include "global/data_maps.hpp"
 
 class Game {
 
@@ -38,7 +39,9 @@ class Game {
         void handleUpdating();
 
         void gameLoop();
+
         void updateGame();
+        void drawGame();
 
         void applyGraphics();
 

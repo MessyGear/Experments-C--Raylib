@@ -1,0 +1,38 @@
+#include "tile_manager.hpp"
+
+TileManager::TileManager() {
+
+}
+
+TileManager::~TileManager() {
+
+}
+
+void TileManager::update() {
+
+    for(Tile &tile : tiles) {
+
+        tile.update();
+    } 
+}
+
+void TileManager::draw() {
+
+    for(Tile &tile : tiles) {
+
+        tile.draw();
+    }
+}
+
+void TileManager::move(const Vector2 movement) {
+
+    for(Tile &tile : tiles) {
+
+        tile.move({movement.x, movement.y});
+    }
+}
+
+std::vector<Tile> &TileManager::giveTiles() {
+
+    return tiles;
+}

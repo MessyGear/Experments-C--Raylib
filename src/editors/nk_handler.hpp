@@ -1,5 +1,6 @@
 #pragma once
-#include "../utility/utils.hpp"
+#include "../global/vars.hpp"
+#include "../global/enums.hpp"
 #include "raylib-nuklear.h"
 #include "../utility/assets.hpp"
 

@@ -6,6 +6,8 @@ project(Aaron)
 
 include(FetchContent)
 
+# Requires Internet Ipv 4, make sure Primary DNS is set to 8.8.8.8 or 1.1.1.1
+
 FetchContent_Declare(
     raylib
     URL https://github.com/raysan5/raylib/archive/refs/tags/6.0.zip
@@ -43,16 +45,21 @@ SOURCE_FILES
     src/entity_classes/player.cpp
     src/entity_classes/tile.cpp
     src/manager_classes/world.cpp
+    src/manager_classes/tile_manager.cpp
     src/manager_classes/renderer.cpp
-    src/manager_classes/nk_handler.cpp
+    src/editors/nk_handler.cpp
+    src/editors/tile_editor.cpp
     src/utility/utils.cpp
     src/utility/assets.cpp
     src/utility/data.cpp
+    src/utility/util_structs.cpp
+    src/global/data_maps.cpp
+    src/global/vars.cpp
     src/ui/ui.cpp
 
-# External
+# External (Not Used)
 
-    libs/reloader/hot_reload.hpp
+    # libs/reloader/hot_reload.hpp
 )
 
 add_executable(Aaron ${SOURCE_FILES})

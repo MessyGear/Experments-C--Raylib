@@ -5,7 +5,7 @@
 #include "utils.hpp"
 
 enum class ImageIndex {
-
+    
     PLAYER = 0,
     TILE,
     GUI_PLATE

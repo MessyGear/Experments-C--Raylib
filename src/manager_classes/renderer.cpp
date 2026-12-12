@@ -243,7 +243,7 @@ void Renderer::applyShader(Vector2 playerVelArg) {
             );
 
             applyShaderToSelfBuffer(1);
-            copyBuffer(1, TARGET_BUFFER);
+            blendBuffersWithDifferentSizes(1, TARGET_BUFFER);
             break;
         }
     }

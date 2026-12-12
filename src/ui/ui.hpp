@@ -92,13 +92,13 @@ namespace UI {
             Button(GuiType buttonType = GuiType::SMALL_BUTTON_UNPRESSED);
 
             void update(const Vector2 position);
+            void draw();
 
             bool active = false;
             bool getState(const Button_State wantedState);
 
         private:
 
-            void draw();
             void handleStates();
 
             GuiType buttonType;

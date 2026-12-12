@@ -161,7 +161,7 @@ void UI::Button::update(const Vector2 position) {
         srcRect.height
     };
 
-    draw();
+    // draw();
 }
 
 bool UI::Button::getState(const Button_State wantedState) {

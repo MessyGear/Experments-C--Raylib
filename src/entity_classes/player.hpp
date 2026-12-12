@@ -2,6 +2,8 @@
 #include "sprite.hpp"
 #include "../utility/utils.hpp"
 #include "../utility/assets.hpp"
+#include "../global/enums.hpp"
+#include "../global/vars.hpp"
 #include "tile.hpp"
 #include <raylib.h>
 #include <vector>
@@ -15,6 +17,7 @@ class Player : public Sprite {
         Player(Rectangle object, std::vector<Tile> &tiles);
 
         void update();
+        void draw();
 
         Vector2 getVelocity() const { return velocity; };
         Vector2 getCameraMovement() const { return cameraMovement; };
@@ -24,10 +27,9 @@ class Player : public Sprite {
 
     private:
 
-        void draw();
         void move();
         void handleAnimation();
-        void handleFraming();
+        void handleFrameing();
         void addressInput();
         void handleDirection();
 
@@ -41,7 +43,7 @@ class Player : public Sprite {
         void moveCameraY();
         void updateCamera();
 
-        Dir direction = Dir::RIGHT;
+        Dir direction = Dir::LEFT;
         PlayerAnimState state = PlayerAnimState::IDLE;
 
         std::vector<Tile> &tiles;

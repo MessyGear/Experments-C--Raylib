@@ -15,7 +15,7 @@ Tile::Tile(Vector2 position, TileType type):
 
 void Tile::update() {
 
-    draw();
+    // draw();
     updateHitBox();
 }
 
@@ -40,15 +40,15 @@ void Tile::draw() {
 
 void Tile::updateHitBox() {
 
-    if(type == TileType::WALL) {
+    // if(type == TileType::WALL) {
 
-        hitBox = {
-            object.x + TILE_WALL_HITBOX_ADJ.x,
-            object.y + TILE_WALL_HITBOX_ADJ.y,
-            object.width + TILE_WALL_HITBOX_ADJ.width,
-            object.height + TILE_WALL_HITBOX_ADJ.height,
-        };
-    }
+    //     hitBox = {
+    //         object.x + TILE_WALL_HITBOX_ADJ.x,
+    //         object.y + TILE_WALL_HITBOX_ADJ.y,
+    //         object.width + TILE_WALL_HITBOX_ADJ.width,
+    //         object.height + TILE_WALL_HITBOX_ADJ.height,
+    //     };
+    // }
 
     // Utils::debugRect(hitBox);
 }

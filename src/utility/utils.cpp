@@ -10,67 +10,58 @@ Input getInput() {
     };
 }
 
-FPSTYPE Utils::fpsType = FPSTYPE::SIXTY_FPS;
 
-int Utils::selectedtileTypeIndex = 0;
-Color const Utils::testColor = {255, 0, 0, 100};
-float Utils::deltaTimeIt = 0.0f;
-bool Utils::hackerMode = false;
-int Utils::shaderIndex = 7;
 
 #if DEBUG_ENABLED
 
-    float Utils::xdebugingvalue = 3.5f;
-    float Utils::ydebugingvalue = 3.5f;
+float Utils::xdebugingvalue = 3.5f;
+float Utils::ydebugingvalue = 3.5f;
 
-    void Utils::TheDebugFunc() {
+void Utils::TheDebugFunc() {
 
-        if(!IsKeyDown(KEY_LEFT_SHIFT)) {
+    if(!IsKeyDown(KEY_LEFT_SHIFT)) {
 
-            if(IsKeyPressed(KEY_O)) {
+        if(IsKeyPressed(KEY_O)) {
 
-                xdebugingvalue += 0.02;
-                Terminal::log("X: " + Utils::toString(xdebugingvalue));
-            } else if(IsKeyPressed(KEY_L)) {
+            xdebugingvalue += 0.02;
+            Terminal::log("X: " + Utils::toString(xdebugingvalue));
+        } else if(IsKeyPressed(KEY_L)) {
 
-                xdebugingvalue -= 0.02;
-                Terminal::log("X: " + Utils::toString(xdebugingvalue));
-            } else if(IsKeyPressed(KEY_K)) {
+            xdebugingvalue -= 0.02;
+            Terminal::log("X: " + Utils::toString(xdebugingvalue));
+        } else if(IsKeyPressed(KEY_K)) {
 
-                ydebugingvalue += 0.02;
-                Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-            } else if(IsKeyPressed(KEY_J)) {
+            ydebugingvalue += 0.02;
+            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
+        } else if(IsKeyPressed(KEY_J)) {
 
-                ydebugingvalue -= 0.02;
-                Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-            }
-        } else {
+            ydebugingvalue -= 0.02;
+            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
+        }
+    } else {
 
-            
-            if(IsKeyDown(KEY_O)) {
+        
+        if(IsKeyDown(KEY_O)) {
 
-                xdebugingvalue += 0.5;
-                Terminal::log("X: " + Utils::toString(xdebugingvalue));
-            } else if(IsKeyDown(KEY_L)) {
+            xdebugingvalue += 0.5;
+            Terminal::log("X: " + Utils::toString(xdebugingvalue));
+        } else if(IsKeyDown(KEY_L)) {
 
-                xdebugingvalue -= 0.5;
-                Terminal::log("X: " + Utils::toString(xdebugingvalue));
-            } else if(IsKeyDown(KEY_K)) {
+            xdebugingvalue -= 0.5;
+            Terminal::log("X: " + Utils::toString(xdebugingvalue));
+        } else if(IsKeyDown(KEY_K)) {
 
-                ydebugingvalue += 0.5;
-                Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-            } else if(IsKeyDown(KEY_J)) {
+            ydebugingvalue += 0.5;
+            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
+        } else if(IsKeyDown(KEY_J)) {
 
-                ydebugingvalue -= 0.5;
-                Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-            }
+            ydebugingvalue -= 0.5;
+            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
         }
     }
+}
 
 #endif
-
-Font Utils::font;
-int Utils::fontSize;
 
 // Try to not use asserts that often
 
@@ -228,9 +219,6 @@ Vector2 Utils::getMousePosForOpenGL() {
 
     return {GetMousePosition().x, GetScreenHeight() - GetMousePosition().y};
 }
-
-Rectangle Utils::THE_DEBUG_RECT = {0, 0, 0, 0};
-Vector2 Utils::THE_DEBUG_VECTOR = {0, 0};
 
 void Utils::debugRect(Rectangle object) {
 

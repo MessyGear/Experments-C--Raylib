@@ -6,6 +6,8 @@ Player::Player(Rectangle object, std::vector<Tile> &tiles):
 
     object.width = srcRect.width;
     object.height = srcRect.height;
+
+    srcRect.y = srcRect.height;
 }
 
 void Player::update() {
@@ -13,8 +15,6 @@ void Player::update() {
     addressInput();
     applyGravity();
     move();
-
-    draw();
 }
 
 void Player::draw() {
@@ -29,6 +29,7 @@ void Player::draw() {
         WHITE
     );
 
+    // Utils::debugRect(hitBox);
 }
 
 void Player::move() {
@@ -37,13 +38,13 @@ void Player::move() {
 
     object.x += velocity.x * GetFrameTime();
 
-    if(!Utils::hackerMode)
+    if(!Global::hackerMode)
         collisionX();
     moveCameraX();
 
     object.y += velocity.y  * GetFrameTime();
 
-    if(!Utils::hackerMode)
+    if(!Global::hackerMode)
         collisionY();
     moveCameraY();
 }
@@ -58,33 +59,35 @@ void Player::handleAnimation() {
 
             state = PlayerAnimState::IDLE;
             currentFrame = 0;
-            srcRect.y = 0;
+            srcRect.y = srcRect.height;
         }
         
         handleDirection();
         animate(PLAYER_IDLE_MAX_FRAMES, PLAYER_IDLE_FRAME_DURATION);
-        handleFraming();
+        handleFrameing();
     } else {        
 
         if(state != PlayerAnimState::WALK) {
 
             state = PlayerAnimState::WALK;
             currentFrame = 0;
-            srcRect.y = srcRect.height;
+            srcRect.y = 0;
         }
 
         handleDirection();
-        handleFraming();
+        handleFrameing();
         animate(PLAYER_WALK_MAX_FRAMES, PLAYER_WALK_FRAME_DURATION);
     }
 }
 
-void Player::handleFraming() {
+void Player::handleFrameing() {
+
+    // The direction it is facing (YOUR LEFT, YOUR RIGHT) NOT SCREEN LEFT OR RIGHT.
 
     if(direction == Dir::RIGHT)
-        srcRect.x = srcRect.width * currentFrame;
-    else
         srcRect.x = srcRect.width * (IMAGE_PLAYER_MAX_FRAMES.x - currentFrame);
+    else
+        srcRect.x = srcRect.width * currentFrame;
 }
 
 void Player::addressInput() {
@@ -92,7 +95,7 @@ void Player::addressInput() {
     cameraMovement = {0, 0};
     velocity.x = 0;
 
-    if(Utils::hackerMode)
+    if(Global::hackerMode)
         velocity.y = 0;
 
     if(getInput().goingLeft)
@@ -100,32 +103,34 @@ void Player::addressInput() {
     if(getInput().goingRight)
         velocity.x = PLAYER_SPEED;
 
-    if(getInput().isJumping && !Utils::hackerMode)
+    if(getInput().isJumping && !Global::hackerMode)
         velocity.y = PLAYER_JUMP_SPEED;
 
-    if(IsKeyDown(KEY_W) && Utils::hackerMode)
+    if(IsKeyDown(KEY_W) && Global::hackerMode)
         velocity.y = -PLAYER_SPEED;
 
-    if(IsKeyDown(KEY_S) && Utils::hackerMode)
+    if(IsKeyDown(KEY_S) && Global::hackerMode)
         velocity.y = PLAYER_SPEED;
 }
 
 void Player::handleDirection() {
 
+    // It confuses me alot, just think LEFT.
+
     if(velocity.x < 0 && direction == Dir::RIGHT) {
 
         direction = Dir::LEFT;
-        srcRect.width = -srcRect.width;
+        srcRect.width = abs(srcRect.width);
     } else if(velocity.x > 0 && direction == Dir::LEFT) {
 
         direction = Dir::RIGHT;
-        srcRect.width = abs(srcRect.width);
+        srcRect.width = -srcRect.width;
     }
 }
 
 void Player::applyGravity() {
 
-    if(Utils::hackerMode)
+    if(Global::hackerMode)
         return;
 
     if(object.y + object.height <= GetScreenHeight() - 100)
@@ -143,8 +148,6 @@ void Player::updateHitBox() {
         object.width + PLAYER_HITBOX_ADJ.width,
         object.height + PLAYER_HITBOX_ADJ.height,   
     };
-
-    // Utils::debugRect(hitBox);
 }
 
 void Player::collisionX() {

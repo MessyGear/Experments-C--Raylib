@@ -4,6 +4,7 @@ Game::Game() {
 
     SetExitKey(KEY_NULL);
 
+    Global::setData();
     data.readData(DataMapIndex::DEV_MAP);
 }
  
@@ -20,7 +21,8 @@ void Game::handleUpdating() {
     {
         ClearBackground(BLACK);
 
-        // updateGame();
+        updateGame();
+        drawGame();
         applyGraphics();
 
 #if ENABLE_RENDERDOC
@@ -50,12 +52,21 @@ void Game::updateGame() {
     world.update(player.getCameraMovement());
     player.update();
 
-    UI::drawBases({Utils::THE_DEBUG_RECT.x, Utils::THE_DEBUG_RECT.y}, {6, 3});
-
+    
     button.active = button.getState(UI::Button_State::MOUSE_HOVER);
-    button.update(Utils::THE_DEBUG_VECTOR);
 
-    world.setpickedTile((TileType) Utils::selectedtileTypeIndex);
+    button.update(Global::THE_DEBUG_VECTOR);
+
+    // world.setpickedTile((TileType) Utils::selectedtileTypeIndex);
+}
+
+void Game::drawGame() {
+
+    world.draw();
+    player.draw();
+
+    UI::drawBases({Global::THE_DEBUG_RECT.x, Global::THE_DEBUG_RECT.y}, {6, 3});
+    button.draw();
 }
 
 void Game::applyGraphics() {    
@@ -75,11 +86,12 @@ void Game::applyGraphics() {
     {
         ClearBackground(BLACK);
         
-        DrawTextureV(classicImage, {600, 500}, WHITE);
+        // DrawTextureV(classicImage, {600, 500}, WHITE);
+        drawGame();
     }
     renderer.endTargetRender();
 
-    renderer.setCurrentShader((ShaderIndex) Utils::shaderIndex);
+    renderer.setCurrentShader((ShaderIndex) Global::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
 
     renderer.drawResult();
