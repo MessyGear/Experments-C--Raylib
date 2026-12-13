@@ -85,7 +85,14 @@ void Utils::exitApp(const std::string errorInfo) {
 
     exit(EXIT_FAILURE);
 #endif
-} 
+}
+Vector2 Utils::convertToGLCoords(const Vector2 object) {
+
+    return {
+        object.x * (1.0f / getScreenSizeV().x), 
+        1.0f - object.y * (1.0f / getScreenSizeV().y)
+    }; 
+}
 
 bool Utils::isSameXY(const Rectangle aObject, const Rectangle bObject) {
 

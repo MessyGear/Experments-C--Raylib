@@ -78,7 +78,7 @@ namespace Utils {
 
     void exitApp(const std::string errorInfo);
 
-    Vector2 convertToGLCords(Vector2 object);
+    Vector2 convertToGLCoords(const Vector2 object);
 
 #if DEBUG_ENABLED
 
@@ -167,8 +167,8 @@ namespace Mouse {
 
 #define RAYLIB_SHADER 0
 
-// Min of 3. Going lower, will crash 100% certain. This will only give +1-5fps. So no point.
-#define NUM_OF_RENDER_BUFFERS 8
+// Min of 4. Going lower, will crash 100% certain. This will only give +1-5fps. So no point.
+#define NUM_OF_RENDER_BUFFERS 7
 
 #define TARGET_BUFFER 0
 

@@ -41,12 +41,12 @@ SOURCE_FILES
     src/main.cpp
     src/app.cpp
     src/game.cpp
-    src/entity_classes/sprite.cpp
-    src/entity_classes/player.cpp
-    src/entity_classes/tile.cpp
-    src/manager_classes/world.cpp
-    src/manager_classes/tile_manager.cpp
-    src/manager_classes/renderer.cpp
+    src/entities/sprite.cpp
+    src/entities/player.cpp
+    src/entities/tile.cpp
+    src/managers/world.cpp
+    src/managers/tile_manager.cpp
+    src/graphics/renderer.cpp
     src/editors/nk_handler.cpp
     src/editors/tile_editor.cpp
     src/utility/utils.cpp

@@ -22,5 +22,5 @@ class TileEditor {
 
         std::vector<Tile> &tiles;
 
-        bool enable = true;
+        bool enable = false;
 };

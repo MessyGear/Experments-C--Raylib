@@ -186,7 +186,7 @@ void Renderer::applyShader(Vector2 playerVelArg) {
 
             // Need to use OpenGL cords, I'll write something to fix that.
 
-            Vector2 windowSize = Utils::getScreenSizeV();
+            Vector2 windowSize = Utils::getScreenSizeV(); 
             applyShaderUniformV(UniformIndex::RAYTRACER_WINDOW_SIZE, &windowSize);
 
             float time = GetTime();
@@ -201,7 +201,7 @@ void Renderer::applyShader(Vector2 playerVelArg) {
                 ShaderIndex::RAYTACER, SHADER_UNIFORM_INT
             );
 
-            Vector2 lightPos = {sinf(GetTime()), 0.8f};
+            Vector2 lightPos = Utils::convertToGLCoords({0, 0});
             applyShaderUniformV(UniformIndex::RAYTRACER_LIGHT_1_POS, &lightPos);
 
             Vector3 lightColor = {1.0f, 0.0f, 0.0f};

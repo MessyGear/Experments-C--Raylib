@@ -30,4 +30,10 @@ namespace Utils {
         Utils::iVector2 srcPos;
         ImageIndex imageIndex = ImageIndex::TILE;
     };
+
+    struct LightSource {
+
+        Vector2 position;
+        Color color;
+    };
 }
