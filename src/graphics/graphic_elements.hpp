@@ -13,9 +13,10 @@ class GraphicElements {
         ~GraphicElements();
 
         void update();
+        void move(const Vector2 movement);
 
+        std::vector<Rectangle> shadowBoxes;      
+        std::vector<Utils::LightSource> lightSources;
     private:
 
-        std::vector<Rectangle> shadowBoxes = std::vector<Rectangle>(8);
-        std::vector<Utils::LightSource> lightSources = std::vector<Utils::LightSource>(8);
 };

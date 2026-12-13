@@ -3,7 +3,7 @@
 #include <unordered_map>
 #include <vector>
 #include "../editors/tile_editor.hpp"
-#include "../entity_classes/tile.hpp"
+#include "../entities/tile.hpp"
 
 class TileManager {
 
@@ -17,7 +17,7 @@ class TileManager {
 
         void move(const Vector2 movement);
 
-        std::vector<Tile> &giveTiles();
+        std::vector<Tile> &giveTiles_r();
 
     private:
 

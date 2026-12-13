@@ -31,9 +31,15 @@ namespace Utils {
         ImageIndex imageIndex = ImageIndex::TILE;
     };
 
+    struct cVector3 {
+        float r;
+        float g;
+        float b;
+    };
+
     struct LightSource {
 
         Vector2 position;
-        Color color;
+        cVector3 color;
     };
 }

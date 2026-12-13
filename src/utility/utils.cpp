@@ -94,6 +94,16 @@ Vector2 Utils::convertToGLCoords(const Vector2 object) {
     }; 
 }
 
+Rectangle Utils::convertToGLRect(const Rectangle object) {
+
+    return {
+        object.x * (1.0f / getScreenSizeV().x), 
+        1.0f - object.y * (1.0f / getScreenSizeV().y),
+        object.width * (1.0f / getScreenSizeV().x),
+        object.height * (1.0f / getScreenSizeV().y),
+    };
+}
+
 bool Utils::isSameXY(const Rectangle aObject, const Rectangle bObject) {
 
     return (

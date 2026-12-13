@@ -2,8 +2,9 @@
 #include <raylib.h>
 #include <vector>
 #include <math.h>
-#include "../entity_classes/tile.hpp"
+#include "../entities/tile.hpp"
 #include "tile_manager.hpp"
+#include "../graphics/graphic_elements.hpp"
 
 // Bored, Bored, Boredom.
 
@@ -11,12 +12,12 @@ class World {
 
     public:
 
-        World();
+        World(GraphicElements &graphicElements);
 
         void update(const Vector2 cameraMovement);
         void draw();
 
-        std::vector<Tile> &giveTiles();
+        std::vector<Tile> &giveTiles_r();
 
         Vector2 &getWorldPos_r() { return worldPos; };
         Vector2 getWorldPos() { return worldPos; };
@@ -24,6 +25,7 @@ class World {
     private:
 
         TileManager tileManager;
+        GraphicElements &graphicElements;
 
         void updateContext(const Vector2 cameraMovement);
         

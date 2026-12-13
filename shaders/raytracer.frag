@@ -10,6 +10,7 @@ out vec4 outputColor;
 // the more, the less softer 
 
 #define SOFTNESS 45.0
+#define BRIGHTNESS 1.2
 
 #define NUM_OF_MARCHES 32
 #define BASE_AMBIENT vec3(0.005)
@@ -92,10 +93,20 @@ void main() {
 
     for(int i = 0; i < iNumOfLights; i++) {
 
-        const float distanceToLight = distance(fragTexCoord, iLightSources[i].position);
+        const float aspect = iResolution.x / max(iResolution.y, 1.0);
+        vec2 delta = fragTexCoord - iLightSources[i].position;
+        delta.x *= aspect;
+
+        const float distanceToLight = length(delta);
         const vec2 directionToLight = normalize(iLightSources[i].position - fragTexCoord);
         const float shadow = raymarch(fragTexCoord, directionToLight, distanceToLight);
-        const float light = 1.0 / (1.0 + 10.0 * distanceToLight * distanceToLight);
+
+        // TODO: add size uniform!
+
+        const float size = 0.06; 
+
+        const float normalDistance = distanceToLight / size;
+        const float light = 1.0 / (BRIGHTNESS + normalDistance * normalDistance);
 
         totalColor += light * shadow * iLightSources[i].color;
     }

@@ -6,7 +6,7 @@
 #include <math.h>
 #include <map>
 #include <string>
-#include "../entity_classes/tile.hpp"
+#include "../entities/tile.hpp"
 #include "../utility/utils.hpp"
 
 // Using thirdparty lib called json for data, README: [https://github.com/nlohmann/json]

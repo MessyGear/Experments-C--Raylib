@@ -1,7 +1,7 @@
 #pragma once
 #include <raylib.h>
 #include <vector>
-#include "../entity_classes/tile.hpp"
+#include "../entities/tile.hpp"
 #include "../utility/assets.hpp"
 #include "../utility/utils.hpp"
 

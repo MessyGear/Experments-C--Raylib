@@ -195,52 +195,51 @@ void Renderer::applyShader(Vector2 playerVelArg) {
             Vector2 mousePos = Utils::getMousePosForOpenGL();
             applyShaderUniformV(UniformIndex::RAYTRACER_MOUSE_POS, &mousePos);
             
-            int numOfLights = 1;
+            int numOfLights = graphicElements.lightSources.size();
             applyShaderUniform(
                 UniformIndex::RAYTRACER_NUM_OF_LIGHTS, &numOfLights,
                 ShaderIndex::RAYTACER, SHADER_UNIFORM_INT
             );
 
-            Vector2 lightPos = Utils::convertToGLCoords({0, 0});
-            applyShaderUniformV(UniformIndex::RAYTRACER_LIGHT_1_POS, &lightPos);
+            int lightStrideI = LIGHT_POS_START_INDEX;
 
-            Vector3 lightColor = {1.0f, 0.0f, 0.0f};
-            applyShaderUniformV(
-                UniformIndex::RAYTRACER_LIGHT_1_COLOR, 
-                &lightColor, ShaderIndex::RAYTACER, 
-                SHADER_UNIFORM_VEC3
-            );
+            for(const auto lightSource : graphicElements.lightSources) {
 
-            Vector2 light2Pos = {sinf(GetTime()), 0.2f};
-            applyShaderUniformV(UniformIndex::RAYTRACER_LIGHT_2_POS, &light2Pos);
+                Vector2 lightPos = Utils::convertToGLCoords(lightSource.position);
+                applyShaderUniformV((UniformIndex) lightStrideI, &lightPos);
 
-            Vector3 light2Color = {0.0f, 0.5f, 0.0f};
-            applyShaderUniformV(
-                UniformIndex::RAYTRACER_LIGHT_2_COLOR, 
-                &light2Color, ShaderIndex::RAYTACER, 
-                SHADER_UNIFORM_VEC3
-            );
+                Utils::cVector3 color = lightSource.color;
 
-            int objects = 2;
+                applyShaderUniformV(
+                    (UniformIndex) (lightStrideI + 1), 
+                    &color, ShaderIndex::RAYTACER, 
+                    SHADER_UNIFORM_VEC3
+                );
+
+                // skips 2 strides for each element
+
+                lightStrideI += LIGHT_POS_STRIDE;
+            }
+
+            int NumOfobjects = graphicElements.shadowBoxes.size();
             applyShaderUniform(
                 UniformIndex::RAYTRACER_NUM_OBJECTS,
-                &objects, ShaderIndex::RAYTACER,
+                &NumOfobjects, ShaderIndex::RAYTACER,
                 SHADER_UNIFORM_INT
             );
+            
+            int i = SHADOW_BOXES_START_INDEX;
 
-            Vector4 rect = {0.5, 0.5, 0.1, 0.1};
-            applyShaderUniformV(
-                UniformIndex::RAYTRACER_RECT_2,
-                &rect, ShaderIndex::RAYTACER,
-                SHADER_UNIFORM_VEC4
-            );
+            for(const auto shadowBox : graphicElements.shadowBoxes) {
 
-            Vector4 rect2 = {0.8, 0.2, 0.1, 0.1};
-            applyShaderUniformV(
-                UniformIndex::RAYTRACER_RECT_1,
-                &rect2, ShaderIndex::RAYTACER,
-                SHADER_UNIFORM_VEC4
-            );
+                Rectangle shadowBoxGL = Utils::convertToGLRect(shadowBox);
+
+                applyShaderUniformV(
+                    (UniformIndex) i++,
+                    &shadowBoxGL, ShaderIndex::RAYTACER,
+                    SHADER_UNIFORM_VEC4
+                );
+            }
 
             applyShaderToSelfBuffer(1);
             blendBuffersWithDifferentSizes(1, TARGET_BUFFER);
@@ -267,6 +266,11 @@ void Renderer::drawResult() {
         }, {0, 0}, 
         WHITE
     );
+}
+
+GraphicElements &Renderer::giveGraphicElements_r() {
+
+    return graphicElements;
 }
 
 void Renderer::applyShaderToBuffer(int inputBuffer, int outputBuffer) {

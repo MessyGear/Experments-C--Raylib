@@ -3,6 +3,7 @@
 #include <rlgl.h>
 #include "../utility/utils.hpp"
 #include "../utility/assets.hpp"
+#include "graphic_elements.hpp"
 
 
 // This is a thirdparty lib extension using DLLs (RenderDoc)
@@ -55,11 +56,15 @@ class Renderer {
 
         void drawResult();
 
+        GraphicElements &giveGraphicElements_r();
+
         static ShaderIndex currentShader;
 
         // RenderDoc - Debug Rendering Tool.
 
     private:
+
+        GraphicElements graphicElements;
 
         void applyShaderToBuffer(int inputBuffer = 0, int outputBuffer = 1);
         void applyShaderToBufferWithDifferentSizes(int inputBuffer = 0, int outputBuffer = 1);

@@ -79,6 +79,9 @@ namespace Utils {
     void exitApp(const std::string errorInfo);
 
     Vector2 convertToGLCoords(const Vector2 object);
+    Vector3 convertToGLColor(const Vector3 color);
+
+    Rectangle convertToGLRect(const Rectangle object);
 
 #if DEBUG_ENABLED
 
@@ -177,6 +180,11 @@ namespace Mouse {
 #define LOCATION_NULL -1
 
 #define PLAYER_PIXEL_OFFSET 5
+
+#define SHADOW_BOXES_START_INDEX 29
+
+#define LIGHT_POS_START_INDEX 12
+#define LIGHT_POS_STRIDE 2
 
 #if DEBUG_ENABLED
     #define FONT_SIZE_FOR_NUK 20

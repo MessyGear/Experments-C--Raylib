@@ -47,6 +47,7 @@ SOURCE_FILES
     src/managers/world.cpp
     src/managers/tile_manager.cpp
     src/graphics/renderer.cpp
+    src/graphics/graphic_elements.cpp
     src/editors/nk_handler.cpp
     src/editors/tile_editor.cpp
     src/utility/utils.cpp

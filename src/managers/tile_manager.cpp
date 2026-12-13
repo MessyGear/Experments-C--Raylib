@@ -34,7 +34,7 @@ void TileManager::move(const Vector2 movement) {
     }
 }
 
-std::vector<Tile> &TileManager::giveTiles() {
+std::vector<Tile> &TileManager::giveTiles_r() {
 
     return tiles;
 }

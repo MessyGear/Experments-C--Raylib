@@ -1,6 +1,8 @@
 #include "world.hpp"
 
-World::World() {
+World::World(GraphicElements &graphicElements):
+    graphicElements(graphicElements)
+{
 
 
 }
@@ -12,6 +14,7 @@ void World::updateContext(const Vector2 cameraMovement) {
     if(Utils::isSameXorY(cameraMovement, {0, 0})) {
 
         tileManager.move(cameraMovement);
+        graphicElements.move(cameraMovement);
     }
 
     tileManager.update(worldPos);
@@ -26,16 +29,6 @@ void World::update(const Vector2 cameraMovement) {
         worldPos.x += cameraMovement.x * GetFrameTime();
         worldPos.y += cameraMovement.y * GetFrameTime();
     }
-
-#if DEBUG_ENABLED
-
-    // if(IsKeyPressed(KEY_T))
-    //     enableTilePlacer = !enableTilePlacer;
-
-    // if(enableTilePlacer)
-    //     dev_tilePlacer();
-
-#endif
 }
 
 void World::draw() {
@@ -43,7 +36,7 @@ void World::draw() {
     tileManager.draw();
 }
 
-std::vector<Tile> &World::giveTiles() {
+std::vector<Tile> &World::giveTiles_r() {
 
-    return tileManager.giveTiles();
+    return tileManager.giveTiles_r();
 }

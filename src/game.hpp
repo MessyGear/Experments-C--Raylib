@@ -3,13 +3,13 @@
 #include <cstddef>
 #include <memory>
 #include <raylib.h>
-#include "entity_classes/sprite.hpp"
-#include "entity_classes/player.hpp"
+#include "entities/sprite.hpp"
+#include "entities/player.hpp"
 #include "utility/assets.hpp"
 #include "utility/data.hpp"
-#include "manager_classes/world.hpp"
+#include "managers/world.hpp"
 #include "editors/nk_handler.hpp"
-#include "manager_classes/renderer.hpp"
+#include "graphics/renderer.hpp"
 #include "ui/ui.hpp"
 #include "global/data_maps.hpp"
 
@@ -25,16 +25,17 @@ class Game {
     private:
 
         Color backgroundColor = {100, 100, 100, 155};
+        
+        Renderer renderer;
 
-        World world = World();
-        Player player = Player({500, 300, 100, 100}, world.giveTiles());
+        World world = World(renderer.giveGraphicElements_r());
+        Player player = Player({500, 300, 100, 100}, world.giveTiles_r());
         UI::Button button;
 
-        Data data = Data(world.giveTiles(), player.getObject_r(), world.getWorldPos_r());
+        Data data = Data(world.giveTiles_r(), player.getObject_r(), world.getWorldPos_r());
 
         Texture2D classicImage = LoadTexture("../assets/example/circle.png");
         
-        Renderer renderer;
 
         void handleUpdating();
 
