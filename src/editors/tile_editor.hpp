@@ -20,7 +20,7 @@ class TileEditor {
         Vector2 tempWorldVec;
         Rectangle tilePlacerRect;
 
-        TileType pickedTile = TileType::GRASS_BOTTOM_LEFT_BLOCK;
-
         std::vector<Tile> &tiles;
+
+        bool enable = true;
 };

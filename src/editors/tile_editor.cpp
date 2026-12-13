@@ -12,6 +12,12 @@ TileEditor::~TileEditor() {
 
 void TileEditor::update(const Vector2 worldPos) {
 
+    if(IsKeyPressed(KEY_T))
+        enable = !enable;
+
+    if(!enable)
+        return;
+
     if((!Utils::isSameXorY(GetMouseDelta(), {0, 0})) || !Utils::isSameXorY(worldPos, tempWorldVec)) {
 
         tempWorldVec = worldPos;
@@ -32,19 +38,33 @@ void TileEditor::update(const Vector2 worldPos) {
 
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
 
+        TileType selectedType = static_cast<TileType>(Global::selectedtileTypeIndex);
+
         for(auto &tile : tiles) {
 
-            if(CheckCollisionPointRec(GetMousePosition(), tile.getObject()) && pickedTile == tile.getType())
+            if(CheckCollisionPointRec(GetMousePosition(), tile.getObject()) && selectedType == tile.getType())
                 return;
         }
 
-        tiles.push_back(Tile({tilePlacerRect.x, tilePlacerRect.y}, pickedTile));
+        tiles.push_back(Tile({tilePlacerRect.x, tilePlacerRect.y}, selectedType));
     } else if(IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
 
         for(auto it = tiles.begin(); it < tiles.end(); it++) {
 
             if(CheckCollisionPointRec(GetMousePosition(), it->getObject())) {
                 it = tiles.erase(it);
+                return;
+            }
+        }
+    } else if(IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE) || IsKeyPressed(KEY_P)) {
+
+        // For those who use a laptop.
+
+        for(auto &tile : tiles) {
+
+            if(CheckCollisionPointRec(GetMousePosition(), tile.getObject())) {
+
+                Global::selectedtileTypeIndex = static_cast<int>(tile.getType());
                 return;
             }
         }

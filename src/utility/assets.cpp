@@ -51,6 +51,8 @@ void __stdcall Shaders::compileShaders() {
 
     // There is no Vertex shader, we use default raylib vertex, please don't make your own
 
+    shader[ShaderIndex::DEFAULT] = LoadShader(RAYLIB_SHADER, RAYLIB_SHADER);
+
     shader[ShaderIndex::GREYSCALE] = LoadShader(RAYLIB_SHADER, GREYSCALE_FRAG_PATH);
     shader[ShaderIndex::FOG] = LoadShader(RAYLIB_SHADER, FOG_FRAG_PATH);
     shader[ShaderIndex::BLUR] = LoadShader(RAYLIB_SHADER, BLUR_FRAG_PATH);

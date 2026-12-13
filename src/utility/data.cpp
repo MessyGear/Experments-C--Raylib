@@ -16,6 +16,11 @@ void Data::writeData(DataMapIndex mapIndex) {
 
     const std::string mapName = dataMap[mapIndex];
 
+    // clear already-there data, so no repetition!
+
+    if(data.size() != 0)
+        data.clear();
+
     data[mapName]["playerPos"] = {
 
         {"x", std::floorf(playerObject.x)},
@@ -58,6 +63,9 @@ void Data::writeData(DataMapIndex mapIndex) {
 
 void Data::readData(DataMapIndex mapIndex) {
 
+    if(tiles.size() != 0)
+        tiles.clear();
+
     const std::string mapName = dataMap[mapIndex];
 
     std::ifstream file(DATA_PATH);
@@ -83,3 +91,19 @@ void Data::readData(DataMapIndex mapIndex) {
         );
     }
 }
+
+#if DEBUG_ENABLED
+
+void Data::update() {
+
+    if(Global::readData) {
+        readData(DataMapIndex::DEV_MAP);
+        Global::readData = false;
+    }
+
+    if(Global::writeData) {
+        writeData(DataMapIndex::DEV_MAP);
+        Global::writeData = false;
+    }
+}
+#endif

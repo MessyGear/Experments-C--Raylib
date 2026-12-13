@@ -8,7 +8,9 @@ TileManager::~TileManager() {
 
 }
 
-void TileManager::update() {
+void TileManager::update(const Vector2 worldPos) {
+
+    tileEditor.update(worldPos);
 
     for(Tile &tile : tiles) {
 

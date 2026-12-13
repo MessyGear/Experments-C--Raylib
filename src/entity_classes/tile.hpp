@@ -4,6 +4,8 @@
 #include <unordered_map>
 #include "../utility/assets.hpp"
 #include "../utility/utils.hpp"
+#include "../global/data_maps.hpp"
+#include "../global/vars.hpp"
 
 class Tile : public Sprite {
 

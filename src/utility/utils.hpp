@@ -78,7 +78,7 @@ namespace Utils {
 
     void exitApp(const std::string errorInfo);
 
-
+    Vector2 convertToGLCords(Vector2 object);
 
 #if DEBUG_ENABLED
 
@@ -126,7 +126,7 @@ namespace Mouse {
 #define IMAGE_PLAYER_MAX_FRAMES (Vector2) {8, 2}
 
 #define IMAGE_TILE_PATH "../assets/tiles/tileset.png"
-#define IMAGE_TILE_MAX_FRAMES (Vector2) {16, 17}
+#define IMAGE_TILE_MAX_FRAMES (Vector2) {16, 16}
 
 #define IMAGE_GUI_PLATE_PATH "../assets/ui/gui_plates.png"
 #define IMAGE_GUI_PLATE_MAX_FRAMES (Vector2) {6, 10}
@@ -142,7 +142,7 @@ namespace Mouse {
 #define GRAVITY 1800
 
 #define TILE_WALL_HITBOX_ADJ (Rectangle) {0, 188, 0, -190}
-#define PLAYER_HITBOX_ADJ (Rectangle) {93, 93, -49, 0}
+#define PLAYER_HITBOX_ADJ (Rectangle) {93, 93, -49, -5}
 #define COL_ADJUST 0.1f
 #define CAMERA_BOX_ADJ (Rectangle) {170, 268, 400, 400}
 
@@ -176,6 +176,7 @@ namespace Mouse {
 
 #define LOCATION_NULL -1
 
+#define PLAYER_PIXEL_OFFSET 5
 
 #if DEBUG_ENABLED
     #define FONT_SIZE_FOR_NUK 20

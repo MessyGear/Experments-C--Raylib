@@ -27,8 +27,17 @@ class Data {
         Data(std::vector<Tile> &tiles, Rectangle &playerObject, Vector2 &worldPos);
 
         void writeData(DataMapIndex mapIndex);
-        void readData(DataMapIndex mapIndex);
 
+        
+        void readData(DataMapIndex mapIndex);
+        
+        // call in debug
+        
+#if DEBUG_ENABLED
+        
+        void update();
+#endif
+        
     private:
 
         Json data;

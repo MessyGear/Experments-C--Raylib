@@ -7,7 +7,7 @@ Player::Player(Rectangle object, std::vector<Tile> &tiles):
     object.width = srcRect.width;
     object.height = srcRect.height;
 
-    srcRect.y = srcRect.height;
+    srcRect.y = srcRect.height + PLAYER_PIXEL_OFFSET;
 }
 
 void Player::update() {
@@ -18,7 +18,6 @@ void Player::update() {
 }
 
 void Player::draw() {
-
     
     handleAnimation();
 
@@ -59,7 +58,7 @@ void Player::handleAnimation() {
 
             state = PlayerAnimState::IDLE;
             currentFrame = 0;
-            srcRect.y = srcRect.height;
+            srcRect.y = srcRect.height + PLAYER_PIXEL_OFFSET;
         }
         
         handleDirection();
@@ -71,7 +70,7 @@ void Player::handleAnimation() {
 
             state = PlayerAnimState::WALK;
             currentFrame = 0;
-            srcRect.y = 0;
+            srcRect.y = 0 + PLAYER_PIXEL_OFFSET;
         }
 
         handleDirection();

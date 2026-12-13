@@ -12,7 +12,7 @@ Game::Game() {
 
 Game::~Game() {
 
-    // data.writeData(DataMapIndex::DEV_MAP);
+    
 }
 
 void Game::handleUpdating() {
@@ -57,7 +57,14 @@ void Game::updateGame() {
 
     button.update(Global::THE_DEBUG_VECTOR);
 
+#if DEBUG_ENABLED
+
+    data.update();
+
+#endif
+
     // world.setpickedTile((TileType) Utils::selectedtileTypeIndex);
+    // data.writeData(DataMapIndex::DEV_MAP);
 }
 
 void Game::drawGame() {
@@ -90,9 +97,9 @@ void Game::applyGraphics() {
         drawGame();
     }
     renderer.endTargetRender();
-
+    
     renderer.setCurrentShader((ShaderIndex) Global::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
-
+    
     renderer.drawResult();
 }

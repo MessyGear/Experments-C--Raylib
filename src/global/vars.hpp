@@ -24,4 +24,7 @@ namespace Global {
     extern float deltaTimeIt;
     extern const Color testColor;
     extern int fontSize;
+
+    extern bool writeData;
+    extern bool readData;
 }

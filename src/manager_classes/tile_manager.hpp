@@ -12,7 +12,7 @@ class TileManager {
         TileManager();
         ~TileManager();
 
-        void update();
+        void update(const Vector2 worldPos);
         void draw();
 
         void move(const Vector2 movement);

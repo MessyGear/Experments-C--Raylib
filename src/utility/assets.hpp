@@ -15,7 +15,8 @@ enum class ImageIndex {
 
 enum class ShaderIndex {
 
-    GREYSCALE = 0,
+    DEFAULT = 0,
+    GREYSCALE,
     FOG,
     BLUR,
     BLOOM_FŬSI,

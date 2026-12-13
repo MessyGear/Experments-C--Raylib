@@ -10,12 +10,12 @@ Tile::Tile(Vector2 position, TileType type):
 
     this->type = type;
 
-    srcRect.x = Textures::texture[ImageIndex::TILE].GetFrameSize().x * (int) type;
+    srcRect.x = Textures::texture[ImageIndex::TILE].GetFrameSize().x * Global::tileSrcPositions[type].srcPos.x;
+    srcRect.y = Textures::texture[ImageIndex::TILE].GetFrameSize().y * Global::tileSrcPositions[type].srcPos.y;
 }
 
 void Tile::update() {
 
-    // draw();
     updateHitBox();
 }
 
@@ -36,19 +36,16 @@ void Tile::draw() {
         srcRect, {std::floorf(object.x), std::floorf(object.y)},
         WHITE
     );
+
+    // Utils::debugRect(hitBox);
 }
 
 void Tile::updateHitBox() {
 
-    // if(type == TileType::WALL) {
-
-    //     hitBox = {
-    //         object.x + TILE_WALL_HITBOX_ADJ.x,
-    //         object.y + TILE_WALL_HITBOX_ADJ.y,
-    //         object.width + TILE_WALL_HITBOX_ADJ.width,
-    //         object.height + TILE_WALL_HITBOX_ADJ.height,
-    //     };
-    // }
-
-    // Utils::debugRect(hitBox);
+    hitBox = {
+        object.x,
+        object.y,
+        object.width,
+        object.height,
+    };
 }

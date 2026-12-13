@@ -85,12 +85,15 @@ void NKHandler::updateElements() {
 
     const char *tileItems[] = {"WALL", "CLOCK", "COUCH", "STAND"};
 
-    nk_combobox(nk, tileItems, 4, &Global::selectedtileTypeIndex, 20, {100, 100});
+    nk_label(nk, "TileType", NK_TEXT_LEFT);
+    Global::selectedtileTypeIndex = nk_slide_int(nk, 0, Global::selectedtileTypeIndex, Global::tileSrcPositions.size(), 1);
 
     nk_label(nk, "Shaders", NK_TEXT_LEFT);
-    Global::shaderIndex = nk_slide_int(nk, 0, Global::shaderIndex, 8, 1);
+    Global::shaderIndex = nk_slide_int(nk, 0, Global::shaderIndex, 9, 1);
 
     // Hacker mode, enables for player to go flying
 
     nk_checkbox_label(nk, "Hacker Mode", &Global::hackerMode);
+    nk_checkbox_label(nk, "Write Data", &Global::writeData);
+    nk_checkbox_label(nk, "Read Data", &Global::readData);
 }
