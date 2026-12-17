@@ -1,6 +1,6 @@
 #include "App.hpp"
 
-#if DEBUG_ENABLED
+#ifdef DEBUG_ENABLED
 
 #define RAYLIB_NUKLEAR_IMPLEMENTATION
 #include "raylib-nuklear.h"
@@ -11,15 +11,15 @@
 
 void App::launch() {
 
-    setup();
+    _setup();
 
     Game game;
     game.run();
 }
 
-void App::setup() {
+void App::_setup() {
 
-// NEVER uses const chars *. those can create bad excepts.
+// NEVER use const chars *. those can create bad excepts.
 
 #if ENABLE_RENDERDOC
 
@@ -27,10 +27,14 @@ void App::setup() {
 
 #endif
 
-#if !DEBUG_ENBALED
 
-    // SetTraceLogLevel(LOG_NONE);
+
+#ifndef DEBUG_ENBALED
+
+    SetTraceLogLevel(LOG_NONE);
 #endif
+
+    static_assert(RAYLIB_VERSION_MAJOR > 3);
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(800, 800, "Unamed Game");

@@ -63,8 +63,17 @@ SOURCE_FILES
     # libs/reloader/hot_reload.hpp
 )
 
+
+
 add_executable(Aaron ${SOURCE_FILES})
 target_link_libraries(Aaron PRIVATE raylib raylib_nuklear nlohmann_json::nlohmann_json)
+
+target_compile_definitions(
+
+    Aaron PUBLIC 
+    $<$<CONFIG:Debug>:DEBUG_ENABLED>
+    $<$<CONFIG:RelWithDebInfo>:DEBUG_ENABLED>
+)
 
 if(WIN32)
 
@@ -77,12 +86,7 @@ elseif(APPLE)
     target_link_options(Aaron PRIVATE $<$<CONFIG:Release>:-MACOSX_BUNDLE>)
 endif()
 
-target_compile_definitions(
 
-    Aaron PUBLIC 
-    $<$<CONFIG:Debug>:DEBUG_ENABLED>
-    $<$<CONFIG:RelWithDebInfo>:DEBUG_ENABLED>
-)
 
 message("Operation Complete! Configured Correctly!")
 

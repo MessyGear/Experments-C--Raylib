@@ -27,4 +27,6 @@ namespace Global {
 
     extern bool writeData;
     extern bool readData;
+
+    extern GraphicElementsType graphicElementsType;
 }

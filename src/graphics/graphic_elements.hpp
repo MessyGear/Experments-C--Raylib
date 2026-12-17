@@ -2,6 +2,9 @@
 #include <raylib.h>
 #include <vector>
 #include "../utility/util_structs.hpp"
+#include "../editors/graphics_editor.hpp"
+#include "../global/enums.hpp"
+#include "../global/vars.hpp"
 
 // No gore here!
 
@@ -19,4 +22,5 @@ class GraphicElements {
         std::vector<Utils::LightSource> lightSources;
     private:
 
+        GraphicsEditor graphicEditor;
 };

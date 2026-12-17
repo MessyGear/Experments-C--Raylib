@@ -13,5 +13,5 @@
 namespace App {
 
     void launch();
-    void setup();
+    void _setup();
 }

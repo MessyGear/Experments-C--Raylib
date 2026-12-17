@@ -20,6 +20,12 @@ enum class PlayerAnimState {
     WALK
 };
 
+enum class GraphicElementsType {
+
+    SHADOW_BOXES,
+    LIGHT_SOURCES
+};
+
 enum class TileType {
 
     GRASS_TOP_CORNER_LEFT_BLOCK = 0,
