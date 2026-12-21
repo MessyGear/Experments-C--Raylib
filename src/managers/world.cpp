@@ -18,6 +18,7 @@ void World::updateContext(const Vector2 cameraMovement) {
     }
 
     tileManager.update(worldPos);
+    graphicElements.update();
 }
 
 void World::update(const Vector2 cameraMovement) {

@@ -1,7 +1,10 @@
 #include "graphics_editor.hpp"
 
-GraphicsEditor::GraphicsEditor(GraphicElements &graphicElements): 
-    graphicElements(graphicElements)    
+GraphicsEditor::GraphicsEditor(
+    std::vector<Rectangle> &shadowBoxes, 
+    std::vector<Utils::LightSource> &lightSources
+): 
+    shadowBoxes(shadowBoxes), lightSources(lightSources)   
 {
 
 }
@@ -14,11 +17,16 @@ void GraphicsEditor::update() {
 
     if(Global::addLightSource) {
 
-        graphicElements.lightSources.push_back({{0, 0}, {1.0f, 0.0f, 0.0f}});
-        Global::selectedLightSource_p = &graphicElements.lightSources[graphicElements.lightSources.size()];
+        lightSources.push_back({{0, 0}, {1.0f, 0.0f, 0.0f}});
+        Global::selectedLightSource_p = &lightSources[lightSources.size() - 1];
+
+        Global::addLightSource = false;
+
     } else if(Global::addShadowBox) {
 
-        graphicElements.shadowBoxes.push_back({0, 0, 100, 100});
-        Global::selectedShadowBox_p = &graphicElements.shadowBoxes[graphicElements.shadowBoxes.size()];
+        shadowBoxes.push_back({0, 0, 100, 100});
+        Global::selectedShadowBox_p = &shadowBoxes[shadowBoxes.size() - 1];
+
+        Global::addShadowBox = false;
     }
 }

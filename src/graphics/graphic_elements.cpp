@@ -1,8 +1,6 @@
 #include "graphic_elements.hpp"
 
-GraphicElements::GraphicElements(): 
-    graphicsEditor(*this)    
-{
+GraphicElements::GraphicElements() {
 
     shadowBoxes.push_back({500.0f, 500.0f, 100.0f, 100.0f});
 

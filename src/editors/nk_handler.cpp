@@ -39,10 +39,6 @@ void NKHandler::updateElements() {
 
     nk_label(nk, ("FPS: " + Utils::toString(GetFPS())).c_str(), NK_TEXT_CENTERED);
 
-
-    Global::addLightSource = false;
-    Global::addShadowBox = false;
-
     Global::addLightSource = nk_button_label(nk, "Add LightSource");
     Global::addShadowBox = nk_button_label(nk, "Add ShadowBoxes");
 

@@ -1,11 +1,5 @@
 #pragma once
-
-
-#ifndef _GRAPHICS_EDITOR_HPP
-    #define _GRAPHICS_EDITOR_HPP
-
-    class GraphicElements;
-
+#include <vector>
 #include <raylib.h>
 #include "../global/global_all.hpp"
 #include "../utility/utils.hpp"
@@ -17,14 +11,13 @@ class GraphicsEditor {
 
     public:
 
-        GraphicsEditor(GraphicElements &graphicElements);
+        GraphicsEditor(std::vector<Rectangle> &shadowBoxes, std::vector<Utils::LightSource> &lightSources);
         ~GraphicsEditor();
 
         void update();
 
     private:
 
-        GraphicElements &graphicElements;
+        std::vector<Rectangle> &shadowBoxes;      
+        std::vector<Utils::LightSource> &lightSources;
 };
-
-#endif
