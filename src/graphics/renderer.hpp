@@ -10,11 +10,11 @@
 
 #if ENABLE_RENDERDOC
 
-#define NOGDI
-#define NOUSER
-#ifndef WIN32_LEAN_AND_MEAN
-    #define WIN32_LEAN_AND_MEAN
-#endif
+    #define NOGDI
+    #define NOUSER
+    #ifndef WIN32_LEAN_AND_MEAN
+        #define WIN32_LEAN_AND_MEAN
+    #endif
 
 #include <windows.h>
 #include <assert.h>

@@ -50,6 +50,7 @@ SOURCE_FILES
     src/graphics/graphic_elements.cpp
     src/editors/nk_handler.cpp
     src/editors/tile_editor.cpp
+    src/editors/graphics_editor.cpp
     src/utility/utils.cpp
     src/utility/assets.cpp
     src/utility/data.cpp

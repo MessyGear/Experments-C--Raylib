@@ -1,7 +1,7 @@
 #include "graphic_elements.hpp"
 
 GraphicElements::GraphicElements(): 
-    graphicEditor(*this)    
+    graphicsEditor(*this)    
 {
 
     shadowBoxes.push_back({500.0f, 500.0f, 100.0f, 100.0f});
@@ -23,7 +23,7 @@ GraphicElements::~GraphicElements() {
 
 void GraphicElements::update() {
 
-    graphicEditor.update();
+    graphicsEditor.update();
 }
 
 void GraphicElements::move(const Vector2 movement) {

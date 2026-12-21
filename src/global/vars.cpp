@@ -13,4 +13,9 @@ Vector2 Global::THE_DEBUG_VECTOR = {0, 0};
 bool Global::writeData = false;
 bool Global::readData = false;
 
-GraphicElementsType Global::graphicElementsType = GraphicElementsType::SHADOW_BOXES;
+GraphicElementsType Global::graphicElementsTypeSelected = GraphicElementsType::SHADOW_BOXES;
+Utils::LightSource *Global::selectedLightSource_p = nullptr;
+Rectangle *Global::selectedShadowBox_p = nullptr;
+
+bool Global::addLightSource = false;
+bool Global::addShadowBox = false;

@@ -1,6 +1,13 @@
 #pragma once
+
+
+#ifndef _GRAPHICS_EDITOR_HPP
+    #define _GRAPHICS_EDITOR_HPP
+
+    class GraphicElements;
+
 #include <raylib.h>
-#include "../graphics/graphic_elements.hpp"
+#include "../global/global_all.hpp"
 #include "../utility/utils.hpp"
 #include "../utility/util_structs.hpp"
 
@@ -19,3 +26,5 @@ class GraphicsEditor {
 
         GraphicElements &graphicElements;
 };
+
+#endif

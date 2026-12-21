@@ -15,6 +15,7 @@ namespace Global {
 
     extern Rectangle THE_DEBUG_RECT;
     extern Vector2 THE_DEBUG_VECTOR;
+    
     extern int selectedtileTypeIndex;
 
     extern bool hackerMode;
@@ -23,10 +24,15 @@ namespace Global {
     extern FPSTYPE fpsType;
     extern float deltaTimeIt;
     extern const Color testColor;
-    extern int fontSize;
+    extern const int fontSize;
 
     extern bool writeData;
     extern bool readData;
 
-    extern GraphicElementsType graphicElementsType;
+    extern GraphicElementsType graphicElementsTypeSelected;
+
+    extern Utils::LightSource *selectedLightSource_p;
+    extern Rectangle *selectedShadowBox_p;
+    extern bool addLightSource;
+    extern bool addShadowBox;
 }

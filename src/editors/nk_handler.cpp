@@ -5,8 +5,7 @@ NKHandler::~NKHandler() {
     UnloadNuklear(nk);
 }
 
-void NKHandler::draw()
-{
+void NKHandler::draw() {
 
     DrawNuklear(nk);
 }
@@ -40,9 +39,31 @@ void NKHandler::updateElements() {
 
     nk_label(nk, ("FPS: " + Utils::toString(GetFPS())).c_str(), NK_TEXT_CENTERED);
 
+
+    Global::addLightSource = false;
+    Global::addShadowBox = false;
+
+    Global::addLightSource = nk_button_label(nk, "Add LightSource");
+    Global::addShadowBox = nk_button_label(nk, "Add ShadowBoxes");
+
     int temp = (int) Global::fpsType;
     
     nk_combobox(nk, fpsTypes, 4, &temp, 20, {100, 100});
+
+    if(Global::selectedLightSource_p) {
+
+        nk_slide_float(
+            nk, 0.0f, Global::selectedLightSource_p->position.x, 
+            (float) GetScreenWidth(), 1.0f
+        );
+        nk_label(nk, Utils::toString(Global::selectedLightSource_p->position.x).c_str(), NK_TEXT_CENTERED);
+    }
+
+    if(nk_button_label(nk, "Uncase Elements")) {
+
+        Global::selectedLightSource_p = nullptr;
+        Global::selectedShadowBox_p = nullptr;
+    };
 
     if(Global::fpsType != (FPSTYPE) temp) {
         
@@ -77,7 +98,6 @@ void NKHandler::updateElements() {
     Global::THE_DEBUG_RECT.y = nk_slide_float(nk, -400, Global::THE_DEBUG_RECT.y, 400.0f, 1.0f);
     Global::THE_DEBUG_RECT.width = nk_slide_float(nk, -400, Global::THE_DEBUG_RECT.width, 400.0f, 1.0f);
     Global::THE_DEBUG_RECT.height = nk_slide_float(nk, 0, Global::THE_DEBUG_RECT.height, 400.0f, 1.0f);
-    
 
     nk_label(nk, "VECTOR", NK_TEXT_LEFT);
     Global::THE_DEBUG_VECTOR.x = nk_slide_float(nk, -400, Global::THE_DEBUG_VECTOR.x, 400.0f, 1.0f);
