@@ -2,17 +2,17 @@
 
 GraphicElements::GraphicElements() {
 
-    shadowBoxes.push_back({500.0f, 500.0f, 100.0f, 100.0f});
+    // shadowBoxes.push_back({500.0f, 500.0f, 100.0f, 100.0f});
 
     // We store the lights color in OpenGL Colors.
 
-    lightSources.push_back(
-        Utils::LightSource{
+    // lightSources.push_back(
+    //     Utils::LightSource{
 
-            {900.0f, 300.0f},
-            {1.0, 0, 0}
-        }
-    );
+    //         {900.0f, 300.0f},
+    //         {1.0, 0, 0}
+    //     }
+    // );
 }
 
 GraphicElements::~GraphicElements() {

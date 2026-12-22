@@ -28,6 +28,7 @@
 #define EMPTY_RECT (Rectangle) {0, 0, 0, 0}
 #define WH_EMPTY_RECT (Rectangle) {0, 0, TILE_SIZE, TILE_SIZE}
 
+#define DEBUG_COLOR (Color) {255, 0, 0, 100}
 #define SAVY_YELLOW (Color) {255, 209, 157, 255}
 #define MOUSE_BROWN (Color) {163, 90, 66, 255}
 #define SAVY_BROWN (Color) {215, 147, 106, 255}

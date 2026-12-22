@@ -98,7 +98,7 @@ Rectangle Utils::convertToGLRect(const Rectangle object) {
 
     return {
         object.x * (1.0f / getScreenSizeV().x), 
-        1.0f - object.y * (1.0f / getScreenSizeV().y),
+        1.0f - (object.y + object.height) * (1.0f / getScreenSizeV().y),
         object.width * (1.0f / getScreenSizeV().x),
         object.height * (1.0f / getScreenSizeV().y),
     };

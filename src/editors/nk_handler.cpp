@@ -47,12 +47,93 @@ void NKHandler::updateElements() {
     nk_combobox(nk, fpsTypes, 4, &temp, 20, {100, 100});
 
     if(Global::selectedLightSource_p) {
+        
+        nk_label(
+            nk, 
+            ("X: " + Utils::toString(Global::selectedLightSource_p->position.x)).c_str(), 
+            NK_TEXT_CENTERED
+        );
 
-        nk_slide_float(
+        Global::selectedLightSource_p->position.x = nk_slide_float(
             nk, 0.0f, Global::selectedLightSource_p->position.x, 
             (float) GetScreenWidth(), 1.0f
         );
-        nk_label(nk, Utils::toString(Global::selectedLightSource_p->position.x).c_str(), NK_TEXT_CENTERED);
+
+        nk_label(
+            nk, 
+            ("Y: " + Utils::toString(Global::selectedLightSource_p->position.y)).c_str(), 
+            NK_TEXT_CENTERED
+        );
+
+        Global::selectedLightSource_p->position.y = nk_slide_float(
+            nk, 0.0f, Global::selectedLightSource_p->position.y, 
+            (float) GetScreenHeight(), 1.0f
+        );
+
+        nk_colorf customColor = {
+
+            Global::selectedLightSource_p->color.r,
+            Global::selectedLightSource_p->color.g,
+            Global::selectedLightSource_p->color.b,
+            1.0f
+        };
+
+        nk_colorf newCustomColor = nk_color_picker(nk, customColor, NK_RGB);
+
+        Global::selectedLightSource_p->color = {
+
+            newCustomColor.r,
+            newCustomColor.g,
+            newCustomColor.b,
+        };
+
+    } else if(Global::selectedShadowBox_p) {
+
+        nk_label(
+            nk, 
+            ("X: " + Utils::toString(Global::selectedShadowBox_p->x)).c_str(), 
+            NK_TEXT_CENTERED
+        );
+
+        Global::selectedShadowBox_p->x = nk_slide_float(
+            nk, 0.0f, Global::selectedShadowBox_p->x, 
+            (float) GetScreenWidth(), 1.0f
+        );
+
+        nk_label(
+            nk, 
+            ("Y: " + Utils::toString(Global::selectedShadowBox_p->y)).c_str(), 
+            NK_TEXT_CENTERED
+        );
+
+        Global::selectedShadowBox_p->y = nk_slide_float(
+            nk, 0.0f, Global::selectedShadowBox_p->y, 
+            (float) GetScreenHeight(), 1.0f
+        );
+
+        nk_label(
+            nk, 
+            ("Width: " + Utils::toString(Global::selectedShadowBox_p->width)).c_str(), 
+            NK_TEXT_CENTERED
+        );
+
+        Global::selectedShadowBox_p->width = nk_slide_float(
+            nk, 0.0f, Global::selectedShadowBox_p->width, 
+            (float) 1000, 1.0f
+        );
+
+        nk_label(
+            nk, 
+            ("Height: " + Utils::toString(Global::selectedShadowBox_p->height)).c_str(), 
+            NK_TEXT_CENTERED
+        );
+
+        Global::selectedShadowBox_p->height = nk_slide_float(
+            nk, 0.0f, Global::selectedShadowBox_p->height, 
+            (float) 1000, 1.0f
+        );
+
+        DrawRectangleLinesEx(*Global::selectedShadowBox_p, 4.0f, DEBUG_COLOR);
     }
 
     if(nk_button_label(nk, "Uncase Elements")) {
