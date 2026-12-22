@@ -8,6 +8,7 @@
 #include <string>
 #include "../entities/tile.hpp"
 #include "../utility/utils.hpp"
+#include "../utility/util_structs.hpp"
 
 // Using thirdparty lib called json for data, README: [https://github.com/nlohmann/json]
 
@@ -24,7 +25,13 @@ class Data {
 
     public:
 
-        Data(std::vector<Tile> &tiles, Rectangle &playerObject, Vector2 &worldPos);
+        Data(
+            std::vector<Tile> &tiles, 
+            Rectangle &playerObject, 
+            Vector2 &worldPos,
+            std::vector<Rectangle> &shadowBoxes,
+            std::vector<Utils::LightSource> &lightSources
+        );
 
         void writeData(DataMapIndex mapIndex);
 
@@ -40,11 +47,16 @@ class Data {
         
     private:
 
+        // Remove the J in Json, it is spoolilious.
+
         Json data;
 
         std::vector<Tile> &tiles;
         Rectangle &playerObject;
         Vector2 &worldPos;
+
+        std::vector<Rectangle> &shadowBoxes;
+        std::vector<Utils::LightSource> &lightSources;
 
         std::map<DataMapIndex, std::string> dataMap;
 };

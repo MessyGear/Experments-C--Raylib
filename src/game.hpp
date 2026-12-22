@@ -32,10 +32,15 @@ class Game {
         Player player = Player({500, 300, 100, 100}, world.giveTiles_r());
         UI::Button button;
 
-        Data data = Data(world.giveTiles_r(), player.getObject_r(), world.getWorldPos_r());
+        Data data = Data(
+            world.giveTiles_r(), 
+            player.getObject_r(), 
+            world.getWorldPos_r(),
+            renderer.giveGraphicElements_r().shadowBoxes,
+            renderer.giveGraphicElements_r().lightSources
+        );
 
         Texture2D classicImage = LoadTexture("../assets/example/circle.png");
-        
 
         void handleUpdating();
 

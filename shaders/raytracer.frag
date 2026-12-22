@@ -12,7 +12,8 @@ out vec4 outputColor;
 #define SOFTNESS 45.0
 #define BRIGHTNESS 1.2
 
-// you can overload this by passing color values great than 1
+
+// Can ve easily overrided by pasing color values greater than 1
 #define SIZE 0.06
 
 #define NUM_OF_MARCHES 32
@@ -84,8 +85,7 @@ float raymarch(const vec2 rayOrigin, const vec2 rayDir, const float maxDistance)
     return clamp(brightness, 0.0, 1.0);
 }
 
-float aspect = iResolution.x / max(iResolution.y, 1.0);
-
+float aspect = iResolution.x / iResolution.y;
 
 void main() {
     
@@ -93,16 +93,15 @@ void main() {
 
     vec3 totalColor = vec3(0.0);
 
-    if(totalColor == vec3(0.0)){
-
-        int i = 0;
-    }
-
     // Very practical stuff
 
     for(int i = 0; i < iNumOfLights; i++) {
-        
-        const float distanceToLight = length(fragTexCoord - iLightSources[i].position * aspect);
+
+        const float distanceToLight = length(
+            (fragTexCoord - iLightSources[i].position) 
+            * vec2(aspect, 1)
+        );
+
         const vec2 directionToLight = normalize(iLightSources[i].position - fragTexCoord);
 
         const float shadow = raymarch(
