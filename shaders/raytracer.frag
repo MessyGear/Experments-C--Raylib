@@ -12,6 +12,9 @@ out vec4 outputColor;
 #define SOFTNESS 45.0
 #define BRIGHTNESS 1.2
 
+// you can overload this by passing color values great than 1
+#define SIZE 0.06
+
 #define NUM_OF_MARCHES 32
 #define BASE_AMBIENT vec3(0.005)
 
@@ -81,7 +84,8 @@ float raymarch(const vec2 rayOrigin, const vec2 rayDir, const float maxDistance)
     return clamp(brightness, 0.0, 1.0);
 }
 
-vec2 relativeMousePos = vec2(iMousePos / iResolution);
+float aspect = iResolution.x / max(iResolution.y, 1.0);
+
 
 void main() {
     
@@ -89,23 +93,25 @@ void main() {
 
     vec3 totalColor = vec3(0.0);
 
+    if(totalColor == vec3(0.0)){
+
+        int i = 0;
+    }
+
     // Very practical stuff
 
     for(int i = 0; i < iNumOfLights; i++) {
-
-        const float aspect = iResolution.x / max(iResolution.y, 1.0);
-        vec2 delta = fragTexCoord - iLightSources[i].position;
-        delta.x *= aspect;
-
-        const float distanceToLight = length(delta);
+        
+        const float distanceToLight = length(fragTexCoord - iLightSources[i].position * aspect);
         const vec2 directionToLight = normalize(iLightSources[i].position - fragTexCoord);
-        const float shadow = raymarch(fragTexCoord, directionToLight, distanceToLight);
 
-        // TODO: add size uniform!
+        const float shadow = raymarch(
+            fragTexCoord, 
+            directionToLight, 
+            distanceToLight
+        );
 
-        const float size = 0.06; 
-
-        const float normalDistance = distanceToLight / size;
+        const float normalDistance = distanceToLight / SIZE;
         const float light = 1.0 / (BRIGHTNESS + normalDistance * normalDistance);
 
         totalColor += light * shadow * iLightSources[i].color;
