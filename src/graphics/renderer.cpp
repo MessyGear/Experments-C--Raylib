@@ -268,6 +268,80 @@ void Renderer::drawResult() {
     );
 }
 
+void Renderer::drawDebugExternal() {
+
+    if(Global::selectedShadowBox_p) {
+
+        DrawRectangleLinesEx(*Global::selectedShadowBox_p, 4.0f, DEBUG_COLOR);
+
+        if(Global::deleteSelectedGraphicElement) {
+
+            Global::deleteSelectedGraphicElement = false;
+
+            for(
+                auto it = graphicElements.shadowBoxes.begin(); 
+                it < graphicElements.shadowBoxes.end();
+                it++
+            ) {
+
+                if(Utils::isSameXY(*Global::selectedShadowBox_p, *it)) {
+
+                    it = graphicElements.shadowBoxes.erase(it);
+                    Global::selectedShadowBox_p = nullptr;
+                    return;
+                }
+            }
+
+        }
+    }
+
+    if(Global::selectedLightSource_p) {
+
+        DrawCircleLinesV(Global::selectedLightSource_p->position, 40.0f, DEBUG_COLOR);
+
+        if(Global::deleteSelectedGraphicElement) {
+
+            Global::deleteSelectedGraphicElement = false;
+
+            for(
+                auto it = graphicElements.lightSources.begin(); 
+                it < graphicElements.lightSources.end();
+                it++
+            ) {
+
+                if(Utils::isSameLightSource(*Global::selectedLightSource_p, *it)) {
+
+                    it = graphicElements.lightSources.erase(it);
+                    Global::selectedLightSource_p = nullptr;
+                    return;
+                }
+            }
+        }
+    }
+
+    if(Global::showAllShadowBoxesDebug) {
+
+        for(int i = 0; i < graphicElements.shadowBoxes.size(); i++) {
+
+            if(Mouse::isClickedL(graphicElements.shadowBoxes[i]))
+                Global::selectedShadowBox_p = &graphicElements.shadowBoxes[i];
+
+            DrawRectangleLinesEx(graphicElements.shadowBoxes[i], 2.0f, DEBUG_COLOR2);
+        }
+    }
+
+    if(Global::showAllLightSourcesDebug) {
+
+        for(int i = 0; i < graphicElements.lightSources.size(); i++) {
+            
+            if(Mouse::isClickedLforCircle(graphicElements.lightSources[i].position))
+                Global::selectedLightSource_p = &graphicElements.lightSources[i];
+
+            DrawCircleLinesV(graphicElements.lightSources[i].position, 20.0f, DEBUG_COLOR2);
+        }
+    }
+}
+
 GraphicElements &Renderer::giveGraphicElements_r() {
 
     return graphicElements;

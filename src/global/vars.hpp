@@ -35,4 +35,9 @@ namespace Global {
     extern Rectangle *selectedShadowBox_p;
     extern bool addLightSource;
     extern bool addShadowBox;
+
+    extern bool showAllShadowBoxesDebug;
+    extern bool showAllLightSourcesDebug;
+
+    extern bool deleteSelectedGraphicElement;
 }

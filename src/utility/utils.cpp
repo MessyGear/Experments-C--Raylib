@@ -120,6 +120,8 @@ bool Utils::isSameXY(const Vector2 aObject, const Vector2 bObject) {
     );
 }
 
+// what the fish?
+
 bool Utils::isSameXY(const Vector2 aObject, const Vector2 bObject, const Vector2 bObject2) {
 
     return (
@@ -261,6 +263,14 @@ bool Mouse::isClickedOnceL(const Rectangle object) {
 
 
     return (CheckCollisionPointRec(GetMousePosition(), object) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT));
+}
+
+bool Mouse::isClickedLforCircle(const Vector2 position, const float radius) {
+
+    return (
+        CheckCollisionPointCircle(GetMousePosition(), position, radius) 
+        && IsMouseButtonDown(MOUSE_BUTTON_LEFT)
+    );
 }
 
 bool Mouse::isClickedOnceR(const Rectangle object) {

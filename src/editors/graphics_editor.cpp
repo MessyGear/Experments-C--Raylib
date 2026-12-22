@@ -17,14 +17,23 @@ void GraphicsEditor::update() {
 
     if(Global::addLightSource) {
 
-        lightSources.push_back({{0, 0}, {1.0f, 0.0f, 0.0f}});
+        lightSources.push_back(
+            {
+                {100, 100}, 
+                {
+                    (float) GetRandomValue(0, 100) / 100.0f, 
+                    (float) GetRandomValue(0, 100) / 100.0f, 
+                    (float) GetRandomValue(0, 100) / 100.0f  
+                }
+            }
+        );
         Global::selectedLightSource_p = &lightSources[lightSources.size() - 1];
 
         Global::addLightSource = false;
 
     } else if(Global::addShadowBox) {
 
-        shadowBoxes.push_back({0, 0, 100, 100});
+        shadowBoxes.push_back({300, 200, 100, 100});
         Global::selectedShadowBox_p = &shadowBoxes[shadowBoxes.size() - 1];
 
         Global::addShadowBox = false;

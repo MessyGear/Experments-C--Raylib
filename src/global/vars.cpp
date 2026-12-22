@@ -19,3 +19,9 @@ Rectangle *Global::selectedShadowBox_p = nullptr;
 
 bool Global::addLightSource = false;
 bool Global::addShadowBox = false;
+
+
+bool Global::showAllLightSourcesDebug = false;
+bool Global::showAllShadowBoxesDebug = false;
+
+bool Global::deleteSelectedGraphicElement = false;

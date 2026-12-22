@@ -87,6 +87,8 @@ void NKHandler::updateElements() {
             newCustomColor.b,
         };
 
+        Global::deleteSelectedGraphicElement = nk_button_label(nk, "Delete LightSource");
+
     } else if(Global::selectedShadowBox_p) {
 
         nk_label(
@@ -133,14 +135,17 @@ void NKHandler::updateElements() {
             (float) 1000, 1.0f
         );
 
-        DrawRectangleLinesEx(*Global::selectedShadowBox_p, 4.0f, DEBUG_COLOR);
+        Global::deleteSelectedGraphicElement = nk_button_label(nk, "Delete ShadowBox");
     }
-
+    
     if(nk_button_label(nk, "Uncase Elements")) {
 
         Global::selectedLightSource_p = nullptr;
         Global::selectedShadowBox_p = nullptr;
     };
+
+    nk_checkbox_label(nk, "Debug ShadowBoxes", &Global::showAllShadowBoxesDebug);
+    nk_checkbox_label(nk, "Debug LightSources", &Global::showAllLightSourcesDebug);
 
     if(Global::fpsType != (FPSTYPE) temp) {
         

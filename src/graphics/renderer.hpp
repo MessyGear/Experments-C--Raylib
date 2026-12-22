@@ -2,6 +2,7 @@
 #include <raylib.h>
 #include <rlgl.h>
 #include "../utility/utils.hpp"
+#include "../utility/utils2.hpp"
 #include "../utility/assets.hpp"
 #include "graphic_elements.hpp"
 
@@ -55,6 +56,9 @@ class Renderer {
         void applyShader(Vector2 playerVelArg = {0, 0});
 
         void drawResult();
+
+        // Without shader applied
+        void drawDebugExternal();
 
         GraphicElements &giveGraphicElements_r();
 

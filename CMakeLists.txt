@@ -52,6 +52,7 @@ SOURCE_FILES
     src/editors/tile_editor.cpp
     src/editors/graphics_editor.cpp
     src/utility/utils.cpp
+    src/utility/utils2.cpp
     src/utility/assets.cpp
     src/utility/data.cpp
     src/utility/util_structs.cpp

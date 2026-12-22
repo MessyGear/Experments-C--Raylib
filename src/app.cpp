@@ -28,8 +28,9 @@ void App::_setup() {
 #endif
 
 
+// Don't spell it wrong Opps!
 
-#ifndef DEBUG_ENBALED
+#ifndef DEBUG_ENABLED
 
     SetTraceLogLevel(LOG_NONE);
 #endif

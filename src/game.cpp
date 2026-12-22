@@ -25,6 +25,7 @@ void Game::handleUpdating() {
         drawGame();
         applyGraphics();
 
+
 #if ENABLE_RENDERDOC
 
         if(RendererDebugger::isRenderDocFrameCapturing())
@@ -102,4 +103,11 @@ void Game::applyGraphics() {
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
     
     renderer.drawResult();
+
+
+#ifdef DEBUG_ENABLED
+
+    renderer.drawDebugExternal();
+#endif
+
 }

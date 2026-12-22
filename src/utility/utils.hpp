@@ -29,6 +29,8 @@
 #define WH_EMPTY_RECT (Rectangle) {0, 0, TILE_SIZE, TILE_SIZE}
 
 #define DEBUG_COLOR (Color) {255, 0, 0, 100}
+#define DEBUG_COLOR2 (Color) {255, 255, 0, 100}
+
 #define SAVY_YELLOW (Color) {255, 209, 157, 255}
 #define MOUSE_BROWN (Color) {163, 90, 66, 255}
 #define SAVY_BROWN (Color) {215, 147, 106, 255}
@@ -115,9 +117,12 @@ namespace Mouse {
     bool isHovering(const Rectangle object);
     bool isClickedL(const Rectangle object);
     bool isClickedR(const Rectangle object);
-
+    
     bool isClickedOnceR(const Rectangle object);
     bool isClickedOnceL(const Rectangle object);
+
+
+    bool isClickedLforCircle(const Vector2 position, const float radius = 20.0f);
 }
 
 // constants
