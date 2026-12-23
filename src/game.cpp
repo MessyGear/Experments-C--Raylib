@@ -103,8 +103,6 @@ void Game::applyGraphics() {
     renderer.setCurrentShader((ShaderIndex) Global::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
 
-
-
     renderer.drawResult();
 
     drawGame();

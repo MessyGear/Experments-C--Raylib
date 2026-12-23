@@ -16,7 +16,10 @@ void ParallexBackground::update() {
 
 void ParallexBackground::draw() {
 
-    // for(const Vector2 backgroundPosition : backgroundPositions) {
+    for(Vector2 &backgroundPosition : backgroundPositions) {
+
+        backgroundPosition.x -= 5.0f * GetFrameTime();
+
         for(int i = (int) ImageIndex::BACKGROUND_1; i < 1 + (int) ImageIndex::BACKGROUND_4; i++) {
 
             DrawTexturePro(
@@ -27,12 +30,13 @@ void ParallexBackground::draw() {
                     (float) Textures::texture[(ImageIndex) i].texture.height,
                 },
                 {
-                    0.0f, 0.0f,
+                    backgroundPosition.x, 
+                    backgroundPosition.y,
                     (float) GetScreenWidth(),
                     (float) GetScreenHeight(),
                 }, 
                 {0.0f, 0.0f}, 0.0f, WHITE
             );
         }
-    // }
+    }
 }
