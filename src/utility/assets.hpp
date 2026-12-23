@@ -8,7 +8,11 @@ enum class ImageIndex {
     
     PLAYER = 0,
     TILE,
-    GUI_PLATE
+    GUI_PLATE,
+    BACKGROUND_1,
+    BACKGROUND_2,
+    BACKGROUND_3,
+    BACKGROUND_4,
 };
 
 // storing both vs and fs together

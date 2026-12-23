@@ -22,9 +22,29 @@ void Textures::loadTextures() {
         IMAGE_GUI_PLATE_MAX_FRAMES
     };
 
-    // Data for stuff
+    texture[ImageIndex::BACKGROUND_1] = {
 
-    // Global::setData();
+        LoadTexture((IMAGE_BACKROUNDS_PATH + (std::string) "1.png").c_str()),
+        IMAGE_BACKROUNDS_MAX_FRAMES
+    };
+
+    texture[ImageIndex::BACKGROUND_2] = {
+
+        LoadTexture((IMAGE_BACKROUNDS_PATH + (std::string) "2.png").c_str()),
+        IMAGE_BACKROUNDS_MAX_FRAMES
+    };
+
+    texture[ImageIndex::BACKGROUND_3] = {
+
+        LoadTexture((IMAGE_BACKROUNDS_PATH + (std::string) "3.png").c_str()),
+        IMAGE_BACKROUNDS_MAX_FRAMES
+    };
+
+    texture[ImageIndex::BACKGROUND_4] = {
+
+        LoadTexture((IMAGE_BACKROUNDS_PATH + (std::string) "4.png").c_str()),
+        IMAGE_BACKROUNDS_MAX_FRAMES
+    };
 }
 
 Texture2D Textures::getScaledTexture(std::string path, int scale) {

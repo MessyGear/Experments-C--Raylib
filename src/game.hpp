@@ -10,6 +10,7 @@
 #include "managers/world.hpp"
 #include "editors/nk_handler.hpp"
 #include "graphics/renderer.hpp"
+#include "other/parellex_background.hpp"
 #include "ui/ui.hpp"
 #include "global/data_maps.hpp"
 
@@ -27,6 +28,8 @@ class Game {
         Color backgroundColor = {100, 100, 100, 155};
         
         Renderer renderer;
+
+        ParallexBackground parallexBackground;
 
         World world = World(renderer.giveGraphicElements_r());
         Player player = Player({500, 300, 100, 100}, world.giveTiles_r());

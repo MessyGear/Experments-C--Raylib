@@ -140,6 +140,9 @@ namespace Mouse {
 #define IMAGE_GUI_PLATE_PATH "../assets/ui/gui_plates.png"
 #define IMAGE_GUI_PLATE_MAX_FRAMES (Vector2) {6, 10}
 
+#define IMAGE_BACKROUNDS_PATH "../assets/background/"
+#define IMAGE_BACKROUNDS_MAX_FRAMES (Vector2) {1, 1}
+
 #define PLAYER_IDLE_FRAME_DURATION 0.15f
 #define PLAYER_IDLE_MAX_FRAMES 7
 

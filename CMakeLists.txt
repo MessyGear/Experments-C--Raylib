@@ -59,6 +59,7 @@ SOURCE_FILES
     src/global/data_maps.cpp
     src/global/vars.cpp
     src/ui/ui.cpp
+    src/other/parellex_background.cpp
 
 # External (Not Used)
 

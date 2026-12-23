@@ -22,7 +22,6 @@ void Game::handleUpdating() {
         ClearBackground(BLACK);
 
         updateGame();
-        drawGame();
         applyGraphics();
 
 
@@ -50,6 +49,7 @@ void Game::gameLoop() {
 
 void Game::updateGame() {
 
+    parallexBackground.update();
     world.update(player.getCameraMovement());
     player.update();
 
@@ -94,15 +94,20 @@ void Game::applyGraphics() {
     {
         ClearBackground(BLACK);
         
-        // DrawTextureV(classicImage, {600, 500}, WHITE);
-        drawGame();
+    //     // DrawTextureV(classicImage, {600, 500}, WHITE);
+        parallexBackground.draw();
+        
     }
     renderer.endTargetRender();
     
     renderer.setCurrentShader((ShaderIndex) Global::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
-    
+
+
+
     renderer.drawResult();
+
+    drawGame();
 
 
 #ifdef DEBUG_ENABLED
