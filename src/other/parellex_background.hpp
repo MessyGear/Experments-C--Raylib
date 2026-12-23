@@ -11,14 +11,17 @@ class ParallexBackground {
         ParallexBackground();
         ~ParallexBackground();
 
-        void update();
+        void update(const Vector2 movement);
         void draw();
 
     private:
 
-        Vector2 backgroundPositions[2] = {
-            {0, 0},
-            {GetScreenWidth(), GetScreenHeight()}
-        };
+        float backgroundPositionX[NUM_OF_PARLLEXES][NUM_OF_BACKGROUNDS] = {
 
+            {0.0f, 0.0f, 0.0f, 0.0f},
+            {
+                (float) GetScreenWidth(), (float) GetScreenWidth(), 
+                (float) GetScreenWidth(), (float) GetScreenWidth()
+            }
+        };
 };

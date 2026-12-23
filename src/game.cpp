@@ -49,16 +49,16 @@ void Game::gameLoop() {
 
 void Game::updateGame() {
 
-    parallexBackground.update();
+    parallexBackground.update(player.getCameraMovement());
     world.update(player.getCameraMovement());
-    player.update();
 
+    player.update();
     
     button.active = button.getState(UI::Button_State::MOUSE_HOVER);
 
     button.update(Global::THE_DEBUG_VECTOR);
 
-#if DEBUG_ENABLED
+#ifdef DEBUG_ENABLED
 
     data.update();
 
@@ -81,7 +81,7 @@ void Game::applyGraphics() {
 
     // Hot-code reload shaders
 
-#if DEBUG_ENABLED
+#ifdef DEBUG_ENABLED
 
     if(IsKeyPressed(KEY_L)) {
 

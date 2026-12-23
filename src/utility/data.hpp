@@ -40,7 +40,7 @@ class Data {
         
         // call in debug
         
-#if DEBUG_ENABLED
+#ifdef DEBUG_ENABLED
         
         void update();
 #endif

@@ -9,35 +9,34 @@
 
 namespace Global {
 
-    extern Font font;
+    inline Font font;
 
     // Did this for emphasis
 
-    extern Rectangle THE_DEBUG_RECT;
-    extern Vector2 THE_DEBUG_VECTOR;
+    inline Rectangle THE_DEBUG_RECT = {0, 0, 0, 0};
+    inline Vector2 THE_DEBUG_VECTOR = {0, 0};
     
-    extern int selectedtileTypeIndex;
+    inline int selectedtileTypeIndex = 0;
 
-    extern bool hackerMode;
-    extern int shaderIndex;
+    inline bool hackerMode = false;
+    inline int shaderIndex = 8;
 
-    extern FPSTYPE fpsType;
-    extern float deltaTimeIt;
-    extern const Color testColor;
-    extern const int fontSize;
+    inline FPSTYPE fpsType = FPSTYPE::SIXTY_FPS;
+    inline float deltaTimeIt = 0.0f;
+    inline const int fontSize = 20;
 
-    extern bool writeData;
-    extern bool readData;
+    inline bool writeData = false;
+    inline bool readData = false;
 
-    extern GraphicElementsType graphicElementsTypeSelected;
+    inline GraphicElementsType graphicElementsTypeSelected = GraphicElementsType::SHADOW_BOXES;
 
-    extern Utils::LightSource *selectedLightSource_p;
-    extern Rectangle *selectedShadowBox_p;
-    extern bool addLightSource;
-    extern bool addShadowBox;
+    inline Utils::LightSource *selectedLightSource_p = nullptr;
+    inline Rectangle *selectedShadowBox_p = nullptr;
+    inline bool addLightSource = false;
+    inline bool addShadowBox = false;
 
-    extern bool showAllShadowBoxesDebug;
-    extern bool showAllLightSourcesDebug;
+    inline bool showAllShadowBoxesDebug = false;
+    inline bool showAllLightSourcesDebug = false;
 
-    extern bool deleteSelectedGraphicElement;
+    inline bool deleteSelectedGraphicElement = false;
 }

@@ -9,11 +9,9 @@ class Sprite {
 
         Sprite(Rectangle object, ImageIndex index);
 
-        void update();
+        virtual void update();
 
         Rectangle getObject() const { return object; };
-
-
 
         Rectangle getSrcRect() const { return srcRect; };
         
@@ -23,7 +21,7 @@ class Sprite {
         Vector2 velocity = {0, 0};
         Rectangle srcRect;
 
-        void draw(Texture2D image = Textures::texture[ImageIndex::PLAYER].texture);
+        virtual void draw(Texture2D image = Textures::texture[ImageIndex::PLAYER].texture);
         void animate(const int frameEnd = 6, const float frameDuration = 0.1f, const int frameStart = 0);
 
         int currentFrame = 0;

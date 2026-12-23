@@ -10,59 +10,6 @@ Input getInput() {
     };
 }
 
-
-
-#if DEBUG_ENABLED
-
-float Utils::xdebugingvalue = 3.5f;
-float Utils::ydebugingvalue = 3.5f;
-
-void Utils::TheDebugFunc() {
-
-    if(!IsKeyDown(KEY_LEFT_SHIFT)) {
-
-        if(IsKeyPressed(KEY_O)) {
-
-            xdebugingvalue += 0.02;
-            Terminal::log("X: " + Utils::toString(xdebugingvalue));
-        } else if(IsKeyPressed(KEY_L)) {
-
-            xdebugingvalue -= 0.02;
-            Terminal::log("X: " + Utils::toString(xdebugingvalue));
-        } else if(IsKeyPressed(KEY_K)) {
-
-            ydebugingvalue += 0.02;
-            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-        } else if(IsKeyPressed(KEY_J)) {
-
-            ydebugingvalue -= 0.02;
-            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-        }
-    } else {
-
-        
-        if(IsKeyDown(KEY_O)) {
-
-            xdebugingvalue += 0.5;
-            Terminal::log("X: " + Utils::toString(xdebugingvalue));
-        } else if(IsKeyDown(KEY_L)) {
-
-            xdebugingvalue -= 0.5;
-            Terminal::log("X: " + Utils::toString(xdebugingvalue));
-        } else if(IsKeyDown(KEY_K)) {
-
-            ydebugingvalue += 0.5;
-            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-        } else if(IsKeyDown(KEY_J)) {
-
-            ydebugingvalue -= 0.5;
-            Terminal::log("Y: " + Utils::toString(ydebugingvalue));
-        }
-    }
-}
-
-#endif
-
 // Try to not use asserts that often
 
 void Utils::exitApp(const std::string errorInfo) {
@@ -76,7 +23,7 @@ void Utils::exitApp(const std::string errorInfo) {
 
     file.close();
 
-#if DEBUG_ENABLED
+#ifdef DEBUG_ENABLED
 
     __debugbreak;
 
@@ -146,65 +93,6 @@ bool Utils::isSameXorY(const Vector2 aObject, const Vector2 bObject) {
 }
 
 // These funcs are not used LOL, don't use them, I burrowed code thinking I will use these.
-
-void Utils::collisionActionX(Rectangle &aObject, const Rectangle ahitBox, const Rectangle bHitBox, Vector2 &aVelocity, bool resetVelocity) {
-
-    // Double-check Collision #BUG-FIX
-
-    if(!CheckCollisionRecs(ahitBox, bHitBox)) 
-        return;
-            
-#if DEBUG_ENABLED
-
-    DrawText("COLLISON X!!!", 400, 400, 30, RED);
-
-#endif
-    if(aVelocity.x > 0) {
-                
-        const float offset = ahitBox.x - aObject.x + ahitBox.width + 0.01;
-
-        aObject.x = bHitBox.x - offset;
-    }
-        
-    if(aVelocity.x < 0) {
-                
-        const float offset = ahitBox.x - aObject.x - 0.01;
-
-        aObject.x = bHitBox.x + bHitBox.width - offset;
-    }
-
-    if(resetVelocity) aVelocity.x = 0;
-}
-
-void Utils::collisionActionY(Rectangle &aObject, const Rectangle ahitBox, const Rectangle bHitBox, Vector2 &aVelocity, bool resetVelocity) {
-
-    // Double-check Collision #BUG-FIX
-
-    if(!CheckCollisionRecs(ahitBox, bHitBox)) 
-        return;
-
-#if DEBUG_ENABLED
-
-    DrawText("COLLISON Y!!!", 400, 400, 30, RED);
-
-#endif
-
-    if(aVelocity.y > 0) {
-                
-        const float offset = ahitBox.y - aObject.y + ahitBox.height;
-
-        aObject.y = bHitBox.y - offset;
-    }
-        
-    if(aVelocity.y < 0) {
-                
-        const float offset = ahitBox.y - aObject.y;
-
-        aObject.y = bHitBox.y + bHitBox.height - offset;
-    }
-
-    if(resetVelocity) aVelocity.y = 0;
-}
 
 std::string Utils::toString(int num) {
 

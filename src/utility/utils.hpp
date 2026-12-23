@@ -85,14 +85,6 @@ namespace Utils {
     Vector3 convertToGLColor(const Vector3 color);
 
     Rectangle convertToGLRect(const Rectangle object);
-
-#if DEBUG_ENABLED
-
-    extern float xdebugingvalue;
-    extern float ydebugingvalue;
-
-    void TheDebugFunc();
-#endif
 } 
 
 
@@ -143,10 +135,10 @@ namespace Mouse {
 #define IMAGE_BACKROUNDS_PATH "../assets/background/"
 #define IMAGE_BACKROUNDS_MAX_FRAMES (Vector2) {1, 1}
 
-#define PLAYER_IDLE_FRAME_DURATION 0.15f
+#define PLAYER_IDLE_FRAME_DURATION 0.1f
 #define PLAYER_IDLE_MAX_FRAMES 7
 
-#define PLAYER_WALK_FRAME_DURATION 0.15f
+#define PLAYER_WALK_FRAME_DURATION 0.07f
 #define PLAYER_WALK_MAX_FRAMES 8
 
 #define PLAYER_SPEED 500
@@ -177,6 +169,10 @@ namespace Mouse {
 #define HORIZONTAL_VEC (Vector2) {1.0f, 0.0f} 
 #define VERTICAL_VEC (Vector2) {0.0f, 1.0f} 
 
+
+#define NUM_OF_BACKGROUNDS 4
+#define NUM_OF_PARLLEXES 2
+
 #define RAYLIB_SHADER 0
 
 // Min of 4. Going lower, will crash 100% certain. This will only give +1-5fps. So no point.
@@ -195,6 +191,6 @@ namespace Mouse {
 #define LIGHT_POS_START_INDEX 12
 #define LIGHT_POS_STRIDE 2
 
-#if DEBUG_ENABLED
+#ifdef DEBUG_ENABLED
     #define FONT_SIZE_FOR_NUK 20
 #endif
