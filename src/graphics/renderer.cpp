@@ -184,7 +184,7 @@ void Renderer::applyShader(Vector2 playerVelArg) {
 
         case ShaderIndex::RAYTACER: {
 
-            // Need to use OpenGL cords, I'll write something to fix that.
+            // Need to use OpenGL cords, I'll write something to fix that. <- It will never be removed
 
             Vector2 windowSize = Utils::getScreenSizeV(); 
             applyShaderUniformV(UniformIndex::RAYTRACER_WINDOW_SIZE, &windowSize);
