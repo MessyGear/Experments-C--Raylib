@@ -55,6 +55,7 @@ SOURCE_FILES
     src/utility/utils2.cpp
     src/utility/assets.cpp
     src/utility/data.cpp
+    src/utility/benchmark.cpp
     src/utility/util_structs.cpp
     src/global/data_maps.cpp
     src/global/vars.cpp

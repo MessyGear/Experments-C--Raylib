@@ -206,12 +206,15 @@ void Terminal::log(std::string data, LogType logtype) {
 
         case APP_ERROR:
             std::cout << "\033[91m" << data << "\033[37m \n";
+            break;
 
         case WARNING:
             std::cout << "\033[93m" << data << "\033[37m \n";
+            break;
 
         case INFO:
             std::cout << "\033[92m" << data << "\033[37m \n";
+            break;
     }
 #endif
 

@@ -5,6 +5,7 @@
 #include "utility/assets.hpp"
 #include "ui/ui.hpp"
 #include "graphics/renderer.hpp"
+#include "utility/benchmark.hpp"
 
 
 // Using ENG-US for stuff

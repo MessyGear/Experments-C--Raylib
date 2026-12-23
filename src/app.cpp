@@ -11,7 +11,19 @@
 
 void App::launch() {
 
+#ifdef DEBUG_ENABLED
+
+    Benchmark::start("App Start Time");
+
     _setup();
+
+    Benchmark::stop();
+#else
+
+    _setup();
+
+#endif
+
 
     Game game;
     game.run();

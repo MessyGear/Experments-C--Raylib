@@ -3,6 +3,7 @@
 #include "../utility/utils.hpp"
 #include "../utility/util_structs.hpp"
 #include "../utility/assets.hpp"
+#include "../utility/benchmark.hpp"
 
 class ParallexBackground {
 
