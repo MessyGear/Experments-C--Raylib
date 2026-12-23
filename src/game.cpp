@@ -49,7 +49,7 @@ void Game::gameLoop() {
 
 void Game::updateGame() {
 
-    parallexBackground.update(player.getCameraMovement());
+    parallexBackground.update(player.getCameraMovement().x);
     world.update(player.getCameraMovement());
 
     player.update();

@@ -12,17 +12,21 @@ class ParallexBackground {
         ParallexBackground();
         ~ParallexBackground();
 
-        void update(const Vector2 movement);
+        void update(const float movementX);
         void draw();
 
     private:
+
+        // benchball!
 
         float backgroundPositionX[NUM_OF_PARLLEXES][NUM_OF_BACKGROUNDS] = {
 
             {0.0f, 0.0f, 0.0f, 0.0f},
             {
-                (float) GetScreenWidth(), (float) GetScreenWidth(), 
-                (float) GetScreenWidth(), (float) GetScreenWidth()
+                (float) GetScreenWidth() - BACKGROUND_PIXEL_OFFSET, 
+                (float) GetScreenWidth() - BACKGROUND_PIXEL_OFFSET, 
+                (float) GetScreenWidth() - BACKGROUND_PIXEL_OFFSET, 
+                (float) GetScreenWidth() - BACKGROUND_PIXEL_OFFSET
             }
         };
 };
