@@ -18,6 +18,16 @@ class ParallexBackground {
 
     private:
 
+        // Try to prevent one pixel-shifts, works only half time, but good enough :)
+        void wrapBackground(const int i, const int j, const float totalMovementX);
+
+        void drawBackground(const float positionX, const int imageIndex) const;
+
+        void shouldBackgroundBeRepositioned(
+            const int parallexIndex, const int backgroundIndex, 
+            const float movement
+        );
+
         // benchball!
 
         float backgroundPositionX[NUM_OF_PARLLEXES][NUM_OF_BACKGROUNDS] = {

@@ -13,81 +13,23 @@ ParallexBackground::~ParallexBackground() {
 // This took me 2 days to figure it out. (Most time spent on ...)
 
 void ParallexBackground::update(const float movementX) {
-
     
     for(int i = 0; i < NUM_OF_PARLLEXES; i++) {
         for(int j = 0; j < NUM_OF_BACKGROUNDS; j++) {
             
             float totalMovement = movementX;
-            // when going left it goes right
-            // if(backgroundPositionX[i][j] + GetScreenWidth() < 0.0f) {
-
-            //     backgroundPositionX[i][j] = 
-            //         backgroundPositionX[i + 1][j] + GetScreenWidth() - BACKGROUND_PIXEL_OFFSCREEN_OFFSET;
-            // } 
-
-            // when going right it goes left
-            // if(backgroundPositionX[i][j] >= GetScreenWidth()) {
-
-            //     backgroundPositionX[i][j] = 
-            //         backgroundPositionX[i + 1][j] - GetScreenWidth();
-            // }
-
-            // ! #BUG One-pixels offsets
 
             // Move clouds (Moves Left)
 
             if(j == BACKGROUND_CLOUD_INDEX)
-                totalMovement -= BACKGROUND_CLOUD_SPEED;
-            
+                totalMovement += BACKGROUND_CLOUD_SPEED;
 
-            // when going right, it goes left
-
-            if(
-                backgroundPositionX[i][j] > GetScreenWidth()
-                && backgroundPositionX[i][j] + GetScreenWidth() > GetScreenWidth() * 2
-                && totalMovement > 0.0f
-            ) {
-
-
-                backgroundPositionX[i][j] = 
-                    backgroundPositionX[i + 1][j] - GetScreenWidth() + BACKGROUND_PIXEL_OFFSET;
-
-            }
-
-            // when going left, it goes right
-            else if(
-                backgroundPositionX[i][j] + GetScreenWidth() < 0.0f
-                && backgroundPositionX[i][j] < -GetScreenWidth()
-                && totalMovement < 0.0f
-            ) {
-
-                backgroundPositionX[i][j] = 
-                    backgroundPositionX[i + 1][j] + GetScreenWidth() - BACKGROUND_PIXEL_OFFSET;
-            };
+            shouldBackgroundBeRepositioned(i, j, totalMovement);
 
             backgroundPositionX[i][j] += 
-                std::roundf(totalMovement * (1 + j) * GetFrameTime() * PARLLEX_ACCELERATION);
+                totalMovement * (1.0f + j) * GetFrameTime() * PARLLEX_ACCELERATION;
 
-            // if(i == indexParallexTarget[0][j]) {
-                
-            //     // backgroundPositionX[indexParallexTarget[0][j]][1] += cloudmovementcopy * BACKGROUND_CLOUD_SPEED * GetFrameTime();
-            //     backgroundPositionX[indexParallexTarget[0][j]][j] += movementcopy * j * GetFrameTime() * PARLLEX_ACCELERATION;
-            // }
-            // else {
-
-            //     if(
-            //         backgroundPositionX[indexParallexTarget[1][j]][j] 
-            //         < backgroundPositionX[indexParallexTarget[0][j]][j]
-            //     ) {
-            //         backgroundPositionX[indexParallexTarget[1][j]][j] = 
-            //             backgroundPositionX[indexParallexTarget[0][j]][j] + GetScreenWidth();
-            //     } else {
-
-            //         backgroundPositionX[indexParallexTarget[1][j]][j] = 
-            //             backgroundPositionX[indexParallexTarget[0][j]][j] - GetScreenWidth();
-            //     }
-            // }
+            wrapBackground(i, j, totalMovement);
         }
     }
 
@@ -105,36 +47,83 @@ void ParallexBackground::draw() {
 
     for(int j = (int) ImageIndex::BACKGROUND_1; j < 1 + (int) ImageIndex::BACKGROUND_4; j++) {
 
-        DrawTexturePro(
-            Textures::texture[(ImageIndex) j].texture,
-            {
-                0.0f, 0.0f,
-                (float) Textures::texture[(ImageIndex) j].texture.width,
-                (float) Textures::texture[(ImageIndex) j].texture.height,
-            },
-            {
-                backgroundPositionX[0][j - (int) ImageIndex::BACKGROUND_1], 
-                0.0f,
-                (float) GetScreenWidth(),
-                (float) GetScreenHeight(),
-            }, 
-            {0.0f, 0.0f}, 0.0f, WHITE
-        );
-
-        DrawTexturePro(
-            Textures::texture[(ImageIndex) j].texture,
-            {
-                0.0f, 0.0f,
-                (float) Textures::texture[(ImageIndex) j].texture.width,
-                (float) Textures::texture[(ImageIndex) j].texture.height,
-            },
-            {
-                backgroundPositionX[1][j - (int) ImageIndex::BACKGROUND_1], 
-                0.0f,
-                (float) GetScreenWidth(),
-                (float) GetScreenHeight(),
-            }, 
-            {0.0f, 0.0f}, 0.0f, WHITE
-        );
+        drawBackground(backgroundPositionX[0][j - (int) ImageIndex::BACKGROUND_1], j);
+        drawBackground(backgroundPositionX[1][j - (int) ImageIndex::BACKGROUND_1], j);
     }
+}
+
+void ParallexBackground::wrapBackground(const int i, const int j, const float totalMovementX) {
+
+    /*
+        Warning: Uses Brute Force POV: You defeated the bug that literally haunts you every day.
+        Fixing this bug was like swimming in the ocean and finally free.
+    */
+
+    if(
+        ((backgroundPositionX[i][j] - (backgroundPositionX[i + 1][j] + GetScreenWidth())) < 400.0f)
+        && (backgroundPositionX[i][j] > (backgroundPositionX[i + 1][j] + GetScreenWidth()))
+        && backgroundPositionX[i][j] != backgroundPositionX[i + 1][j] + GetScreenWidth()
+        && backgroundPositionX[i][j] < GetScreenWidth()
+        // && totalMovementX > 0.0f
+    ) {
+
+        std::cout << backgroundPositionX[i][j] - (backgroundPositionX[i + 1][j] + GetScreenWidth()) << "\n";
+
+        backgroundPositionX[i][j] = (int) backgroundPositionX[i + 1][j] + GetScreenWidth();
+        backgroundPositionX[i + 1][j] = (int) backgroundPositionX[i][j] - GetScreenWidth();
+    }
+}
+
+void ParallexBackground::drawBackground(const float positionX, const int imageIndex) const {
+
+    if(!((positionX > 0.0f && positionX < GetScreenWidth()) || (positionX + GetScreenWidth() > 0.0f)))
+        return;
+
+    DrawTexturePro(
+        Textures::texture[(ImageIndex) imageIndex].texture,
+        {
+            0.0f, 0.0f,
+            (float) Textures::texture[(ImageIndex) imageIndex].texture.width,
+            (float) Textures::texture[(ImageIndex) imageIndex].texture.height,
+        },
+        {
+            std::ceilf(positionX), 
+            0.0f,
+            (float) GetScreenWidth(),
+            (float) GetScreenHeight(),
+        }, 
+        {0.0f, 0.0f}, 0.0f, WHITE
+    );
+}
+
+void ParallexBackground::shouldBackgroundBeRepositioned(
+    const int parallexIndex, const int backgroundIndex, 
+    const float movement
+) {
+
+    // when going right, it goes left
+
+    if(
+        backgroundPositionX[parallexIndex][backgroundIndex] > GetScreenWidth()
+        // I commented this line in-case this is needed one day. (27/12/26)
+        // && backgroundPositionX[i][j] + GetScreenWidth() > GetScreenWidth() * 2
+        && movement > 0.0f
+    ) {
+
+        backgroundPositionX[parallexIndex][backgroundIndex] = 
+            backgroundPositionX[parallexIndex + 1][backgroundIndex] 
+            - GetScreenWidth() + BACKGROUND_PIXEL_OFFSET;
+    }
+
+    // when going left, it goes right
+    else if(
+        backgroundPositionX[parallexIndex][backgroundIndex] + GetScreenWidth() < 0.0f
+        && backgroundPositionX[parallexIndex][backgroundIndex] < -GetScreenWidth()
+        && movement < 0.0f
+    ) {
+
+        backgroundPositionX[parallexIndex][backgroundIndex] = 
+            backgroundPositionX[parallexIndex + 1][backgroundIndex] 
+            + GetScreenWidth() - BACKGROUND_PIXEL_OFFSET;
+    };
 }
