@@ -10,29 +10,84 @@ ParallexBackground::~ParallexBackground() {
 
 }
 
+// This took me 2 days to figure it out. (Most time spent on ...)
+
 void ParallexBackground::update(const float movementX) {
 
-    // Move clouds (Moves Left)
-
-    backgroundPositionX[0][1] += BACKGROUND_CLOUD_SPEED * GetFrameTime();
-    backgroundPositionX[1][1] += BACKGROUND_CLOUD_SPEED * GetFrameTime();
-
+    
     for(int i = 0; i < NUM_OF_PARLLEXES; i++) {
         for(int j = 0; j < NUM_OF_BACKGROUNDS; j++) {
-
-            backgroundPositionX[i][j] += movementX * j * GetFrameTime() * PARLLEX_ACCELERATION;
-
+            
+            float totalMovement = movementX;
             // when going left it goes right
-            if(backgroundPositionX[i][j] + GetScreenWidth() <= 0.0f) {
+            // if(backgroundPositionX[i][j] + GetScreenWidth() < 0.0f) {
 
-                backgroundPositionX[i][j] = GetScreenWidth() - BACKGROUND_PIXEL_OFFSCREEN_OFFSET;
-            } 
+            //     backgroundPositionX[i][j] = 
+            //         backgroundPositionX[i + 1][j] + GetScreenWidth() - BACKGROUND_PIXEL_OFFSCREEN_OFFSET;
+            // } 
 
             // when going right it goes left
-            if(backgroundPositionX[i][j] >= GetScreenWidth()) {
+            // if(backgroundPositionX[i][j] >= GetScreenWidth()) {
 
-                backgroundPositionX[i][j] = -GetScreenWidth() + BACKGROUND_PIXEL_OFFSCREEN_OFFSET;
+            //     backgroundPositionX[i][j] = 
+            //         backgroundPositionX[i + 1][j] - GetScreenWidth();
+            // }
+
+            // ! #BUG One-pixels offsets
+
+            // Move clouds (Moves Left)
+
+            if(j == BACKGROUND_CLOUD_INDEX)
+                totalMovement -= BACKGROUND_CLOUD_SPEED;
+            
+
+            // when going right, it goes left
+
+            if(
+                backgroundPositionX[i][j] > GetScreenWidth()
+                && backgroundPositionX[i][j] + GetScreenWidth() > GetScreenWidth() * 2
+                && totalMovement > 0.0f
+            ) {
+
+
+                backgroundPositionX[i][j] = 
+                    backgroundPositionX[i + 1][j] - GetScreenWidth() + BACKGROUND_PIXEL_OFFSET;
+
             }
+
+            // when going left, it goes right
+            else if(
+                backgroundPositionX[i][j] + GetScreenWidth() < 0.0f
+                && backgroundPositionX[i][j] < -GetScreenWidth()
+                && totalMovement < 0.0f
+            ) {
+
+                backgroundPositionX[i][j] = 
+                    backgroundPositionX[i + 1][j] + GetScreenWidth() - BACKGROUND_PIXEL_OFFSET;
+            };
+
+            backgroundPositionX[i][j] += 
+                std::roundf(totalMovement * (1 + j) * GetFrameTime() * PARLLEX_ACCELERATION);
+
+            // if(i == indexParallexTarget[0][j]) {
+                
+            //     // backgroundPositionX[indexParallexTarget[0][j]][1] += cloudmovementcopy * BACKGROUND_CLOUD_SPEED * GetFrameTime();
+            //     backgroundPositionX[indexParallexTarget[0][j]][j] += movementcopy * j * GetFrameTime() * PARLLEX_ACCELERATION;
+            // }
+            // else {
+
+            //     if(
+            //         backgroundPositionX[indexParallexTarget[1][j]][j] 
+            //         < backgroundPositionX[indexParallexTarget[0][j]][j]
+            //     ) {
+            //         backgroundPositionX[indexParallexTarget[1][j]][j] = 
+            //             backgroundPositionX[indexParallexTarget[0][j]][j] + GetScreenWidth();
+            //     } else {
+
+            //         backgroundPositionX[indexParallexTarget[1][j]][j] = 
+            //             backgroundPositionX[indexParallexTarget[0][j]][j] - GetScreenWidth();
+            //     }
+            // }
         }
     }
 
@@ -42,10 +97,10 @@ void ParallexBackground::draw() {
     
     /*
     
-        1. -> Sky
-        2. -> clouds
-        3. -> Mountain
-        4. -> Grass
+        [0] 1. -> Sky
+        [1] 2. -> clouds
+        [2] 3. -> Mountain
+        [3] 4. -> Grass
     */
 
     for(int j = (int) ImageIndex::BACKGROUND_1; j < 1 + (int) ImageIndex::BACKGROUND_4; j++) {

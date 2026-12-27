@@ -110,6 +110,9 @@ void Player::addressInput() {
 
     if(IsKeyDown(KEY_S) && Global::hackerMode)
         velocity.y = PLAYER_SPEED;
+
+    if(IsKeyDown(KEY_RIGHT_SHIFT))
+        velocity.x *= 2;
 }
 
 void Player::handleDirection() {
