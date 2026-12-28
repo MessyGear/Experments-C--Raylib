@@ -67,8 +67,6 @@ void ParallexBackground::wrapBackground(const int i, const int j, const float to
         // && totalMovementX > 0.0f
     ) {
 
-        std::cout << backgroundPositionX[i][j] - (backgroundPositionX[i + 1][j] + GetScreenWidth()) << "\n";
-
         backgroundPositionX[i][j] = (int) backgroundPositionX[i + 1][j] + GetScreenWidth();
         backgroundPositionX[i + 1][j] = (int) backgroundPositionX[i][j] - GetScreenWidth();
     }
