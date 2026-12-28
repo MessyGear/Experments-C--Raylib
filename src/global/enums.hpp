@@ -40,3 +40,9 @@ enum class TileType {
     GRASS_BOTTOM_MIDDLE_BLOCK,
     GRASS_BOTTOM_RIGHT_BLOCK,
 };
+
+enum class ParticleType {
+
+    NORMAL = 0,
+    PIECE_OF_LOAF
+};
