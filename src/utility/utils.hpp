@@ -85,6 +85,10 @@ namespace Utils {
     Vector3 convertToGLColor(const Vector3 color);
 
     Rectangle convertToGLRect(const Rectangle object);
+
+    Color getRandomColor();
+
+    Color subtractColorsExcludeAlpha(Color color1, Color color2);
 } 
 
 
@@ -169,6 +173,7 @@ namespace Mouse {
 #define HORIZONTAL_VEC (Vector2) {1.0f, 0.0f} 
 #define VERTICAL_VEC (Vector2) {0.0f, 1.0f} 
 
+#define MAX_PARTICLES 255
 
 #define PARLLEX_ACCELERATION 0.05f
 #define BACKGROUND_CLOUD_SPEED 463.0f

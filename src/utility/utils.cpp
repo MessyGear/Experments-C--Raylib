@@ -51,6 +51,26 @@ Rectangle Utils::convertToGLRect(const Rectangle object) {
     };
 }
 
+Color Utils::getRandomColor() {
+
+    return {
+        (unsigned char) GetRandomValue(0, 255),
+        (unsigned char) GetRandomValue(0, 255),
+        (unsigned char) GetRandomValue(0, 255),
+        (unsigned char) 255
+    };
+}
+
+Color Utils::subtractColorsExcludeAlpha(Color color1, Color color2) {
+
+    return {
+        (unsigned char) color1.r - color2.r,
+        (unsigned char) color1.g - color2.g,
+        (unsigned char) color1.b - color2.b,
+        color1.a
+    };
+}
+
 bool Utils::isSameXY(const Rectangle aObject, const Rectangle bObject) {
 
     return (

@@ -95,13 +95,13 @@ void Game::applyGraphics() {
         ClearBackground(BLACK);
         
     //     // DrawTextureV(classicImage, {600, 500}, WHITE);
-        parallexBackground.draw();
-        
+        particleManager.draw();
     }
     renderer.endTargetRender();
     
     renderer.setCurrentShader((ShaderIndex) Global::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
+
 
     renderer.drawResult();
 

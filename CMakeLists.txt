@@ -46,8 +46,10 @@ SOURCE_FILES
     src/entities/tile.cpp
     src/managers/world.cpp
     src/managers/tile_manager.cpp
+    src/managers/particle_manager.cpp
     src/graphics/renderer.cpp
     src/graphics/graphic_elements.cpp
+    src/graphics/particle.cpp
     src/editors/nk_handler.cpp
     src/editors/tile_editor.cpp
     src/editors/graphics_editor.cpp

@@ -35,6 +35,8 @@ class Game {
         Player player = Player({500, 300, 100, 100}, world.giveTiles_r());
         UI::Button button;
 
+        ParticleManager &particleManager = world.giveParticleManager_r();
+
         Data data = Data(
             world.giveTiles_r(), 
             player.getObject_r(), 
