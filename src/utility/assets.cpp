@@ -84,6 +84,7 @@ void __stdcall Shaders::compileShaders() {
     shader[ShaderIndex::WAVE] = LoadShader(RAYLIB_SHADER, WAVE_FRAG_PATH);
 
     shader[ShaderIndex::RAYTACER] = LoadShader(RAYLIB_SHADER, RAYTRACER_FRAG_PATH);
+    shader[ShaderIndex::REMOVE_BLACK] = LoadShader(RAYLIB_SHADER, REMOVE_BLACK_PATH);
 
     _getUniforms();
 }

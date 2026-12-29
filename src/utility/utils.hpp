@@ -168,6 +168,7 @@ namespace Mouse {
 #define WAVE_FRAG_PATH (const char *) "../shaders/wave.frag"
 
 #define RAYTRACER_FRAG_PATH (const char *) "../shaders/raytracer.frag"
+#define REMOVE_BLACK_PATH (const char *) "../shaders/remove_black.frag"
 
 
 #define HORIZONTAL_VEC (Vector2) {1.0f, 0.0f} 

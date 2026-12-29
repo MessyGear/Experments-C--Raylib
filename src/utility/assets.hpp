@@ -27,7 +27,8 @@ enum class ShaderIndex {
     DOWN_SAMPLING,
     UP_SAMPLING,
     WAVE,
-    RAYTACER
+    RAYTACER,
+    REMOVE_BLACK
 };
 
 enum class UniformIndex {

@@ -23,6 +23,6 @@ void main() {
     // if(brightness < 0.01) {
     //     mapped = vec3(0.0);
     // }
-
+    
     finalColor = vec4(mapped, 1.0);
 }

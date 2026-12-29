@@ -79,6 +79,11 @@ void Renderer::applyShader(Vector2 playerVelArg) {
 
     switch(currentShader) {
 
+        case ShaderIndex::REMOVE_BLACK:
+
+            applyShaderDirectly = true;
+            break;
+
         case ShaderIndex::GREYSCALE:
 
             applyShaderDirectly = true;
@@ -562,7 +567,7 @@ void Renderer::downSampleBuffer(int inputBuffer, int outputBuffer) {
 
     BeginTextureMode(renderBuffers[outputBuffer]);
     {
-        ClearBackground(BLACK);
+        ClearBackground(BLANK);
         BeginShaderMode(Shaders::shader[ShaderIndex::DOWN_SAMPLING]);
         {
             drawBufferWithDifferentSizes(inputBuffer, outputBuffer);

@@ -59,9 +59,9 @@ void Particle::draw() {
         {
             position.x,
             position.y,
-            10, 10
+            8, 8
         },
-        {5, 5},
+        {2.5, 2.5},
         RAD2DEG * atan2f(velocity.x, velocity.y),
         currentColor
     );

@@ -90,6 +90,9 @@ void Game::applyGraphics() {
     }
 #endif
 
+    // This func is not drawing, it works but now shows a Black screen
+    parallexBackground.draw();
+
     renderer.beginTargetRender();
     {
         ClearBackground(BLACK);
@@ -102,6 +105,15 @@ void Game::applyGraphics() {
     renderer.setCurrentShader((ShaderIndex) Global::shaderIndex);
     renderer.applyShader({player.getObject().x, GetScreenHeight() - player.getObject().y});
 
+    renderer.beginTargetRender();
+    {
+
+        renderer.drawResult();
+    }
+    renderer.endTargetRender();
+
+    renderer.setCurrentShader(ShaderIndex::REMOVE_BLACK);
+    renderer.applyShader({});
 
     renderer.drawResult();
 
@@ -112,5 +124,4 @@ void Game::applyGraphics() {
 
     renderer.drawDebugExternal();
 #endif
-
 }
